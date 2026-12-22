@@ -229,3 +229,22 @@ result on any machine. Where Docker exists, run `PostgresRedisIT` explicitly.
 
 Shortener environment variables: `SHORTENER_CACHE` (`redis` default, `memory`
 for tests), `SHORTENER_RESOLVE_DNS` (`true` default, `false` for tests).
+
+## 8. Run from IntelliJ IDEA
+
+Open the project folder (the one that contains `orchestrator-core/` and
+`operator-ui/`) with **File > Open**. IntelliJ imports both Maven projects.
+Set the Project SDK to JDK 21. Shared run configurations are in `.run/`:
+
+| Configuration | Port | Notes |
+| --- | --- | --- |
+| `Orchestrator API (8080)` | 8080 | Uses `../runs`, `../scenarios` and `../policy-pack` |
+| `URL Shortener (8081)` | 8081 | H2 in memory, in-memory cache, no Docker needed |
+| `Operator UI (5173)` | 5173 | Runs `npm run dev` in `operator-ui` |
+
+If IntelliJ shows an error about the module name, right-click the
+configuration and pick the matching imported module.
+
+Without IntelliJ, `bash run-local.sh` from the project root starts the same
+three processes without Docker. Logs go to `.local-logs/`. Open
+`http://127.0.0.1:5173/`. The header shows **Live** when the backend is up.

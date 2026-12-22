@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="URL Shortener (8081)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="io.agentic.sdlc.shortener.UrlShortenerApplication" />
+    <module name="url-shortener" />
+    <option name="PROGRAM_PARAMETERS" value="--server.port=8081 --spring.datasource.url=jdbc:h2:mem:shortener;DB_CLOSE_DELAY=-1;MODE=PostgreSQL --spring.datasource.driver-class-name=org.h2.Driver --spring.datasource.username=sa --spring.datasource.password= --spring.jpa.hibernate.ddl-auto=create-drop --shortener.cache=memory --shortener.url.resolve-dns=false --management.health.redis.enabled=false --spring.data.redis.repositories.enabled=false" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/services/url-shortener" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

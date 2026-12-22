@@ -52,6 +52,8 @@ npm run dev
 
 Open http://127.0.0.1:5173/. When the backend is reachable, the header pill shows **Live** and the page uses the real REST API. When it is not reachable, the page falls back to Demo mode.
 
+Shortcut without Docker: `bash run-local.sh` from the project root starts the shortener (in-memory H2), the orchestrator and the UI. IntelliJ IDEA users can instead run the shared configurations in `.run/` (`Orchestrator API (8080)`, `URL Shortener (8081)`, `Operator UI (5173)`).
+
 Without Docker, the shortener also runs with in-memory H2 and an in-memory cache. The exact flags are in [docs/setup.md](docs/setup.md), section 4.
 
 ---

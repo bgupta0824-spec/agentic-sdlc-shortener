@@ -3,6 +3,9 @@
 operator-ui/dist/
 operator-ui/node_modules/
 
+# Local run logs
+.local-logs/
+
 # Local tools and OS files
 .DS_Store
 Thumbs.db

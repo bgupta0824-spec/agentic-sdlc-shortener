@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Orchestrator API (8080)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="io.agentic.sdlc.orchestrator.OrchestratorApplication" />
+    <module name="orchestrator-core" />
+    <option name="PROGRAM_PARAMETERS" value="--server.port=8080 --orchestrator.runs-dir=../runs --orchestrator.scenarios-dir=../scenarios --orchestrator.services-dir=../services/url-shortener --orchestrator.policy-file=../policy-pack/guardrails.yaml" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/orchestrator-core" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
