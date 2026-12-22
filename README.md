@@ -1,6 +1,6 @@
-# Agentic SDLC Demo
+# Agentic Software Engineering System – URL Shortener
 
-An "agentic SDLC" demo for a URL shortener. A requirement goes through the software lifecycle step by step. An orchestrator runs a fixed pipeline, checks policy rules at every step, re-plans when a contract breaks, and stops at human approval gates. Every decision goes into an audit trail. A person can approve or reject high impact changes.
+An agentic software engineering prototype for a URL shortener. A requirement goes through the software lifecycle step by step. An orchestrator runs a fixed pipeline, checks policy rules at every step, re-plans when a contract breaks, and stops at human approval gates. Every decision goes into an audit trail. A person can approve or reject high impact changes. The console works on phone, tablet and desktop screens.
 
 **Live demo (operator console):** https://operator-ui-taupe.vercel.app
 **Repository:** https://github.com/bgupta0824-spec/agentic-sdlc-shortener
@@ -22,6 +22,13 @@ An "agentic SDLC" demo for a URL shortener. A requirement goes through the softw
    ![Completed run](docs/screenshots/04-completed.png)
 6. Type a long URL in **Try the URL shortener** and press **Shorten**. You get a short link that opens the long URL in any browser.
    ![URL shortener](docs/screenshots/05-shortener.png)
+
+### Short links on the live site
+
+The static page has two short-link modes:
+
+- **Hosted shortener** (best): a Vercel serverless function stores the link in a Redis store and returns a short link like `https://operator-ui-taupe.vercel.app/r/my-link`. This needs a free Upstash Redis / Vercel KV store connected to the project once: Vercel dashboard > project > **Storage** > create **Upstash Redis** (or KV) > **Connect**. No code change is needed. A custom domain makes the domain part shorter too (for example `https://lnk.example.com/r/my-link`).
+- **Browser fallback**: with no store connected, the page puts the long URL into the link itself (`/#/go/<code>?u=...`). That link is longer than the long URL, because the static page has no server and no database to look the code up. It still works in any browser.
 
 The live page runs in **Demo mode**. Vercel hosts only the static React page, so there is no Java backend there. The page uses the 4 recorded runs that are built into the bundle, and it simulates run start, approvals and short links in your browser. The blue banner on the page says this.
 
@@ -175,7 +182,7 @@ The deployed page works without any server:
 - Starting a scenario replays the matching recorded audit trail up to the first gate.
 - Approving continues the replay to the next gate or to `COMPLETED`. Rejecting sets `ROLLED_BACK`.
 - Local runs, approvals and alias records are saved in `localStorage`. Pressing Run again resets that demo run.
-- A short link looks like `https://operator-ui-taupe.vercel.app/#/go/<code>?u=<encoded target>`. The target URL is in the link, so the link redirects on any device. It only allows `http://` and `https://` targets.
+- With a store connected, short links look like `https://operator-ui-taupe.vercel.app/r/<code>` (serverless function `operator-ui/api/r/[code].js`). Without a store, the page falls back to `https://operator-ui-taupe.vercel.app/#/go/<code>?u=<encoded target>`. The target URL is in the link, so the link redirects on any device. Both allow only `http://` and `https://` targets.
 - To use the real API from a deployed page, set the Vercel environment variable `VITE_API_BASE` to the backend URL and deploy again.
 
 The demo mode does not change files on a server. Rollback, snapshots and real file patches happen only with the real orchestrator backend.
@@ -211,7 +218,14 @@ cd operator-ui
 npx vercel deploy --prod
 ```
 
-Vercel hosts only the static page. The Java services need another host (or a local machine) if you want the live REST API and the real URL shortener. After you host them, set `VITE_API_BASE` in Vercel to the orchestrator URL. The page also calls `/smoke/api/links` for the shortener, so put both behind the same domain or adjust `api.ts`.
+Vercel hosts the static page plus two serverless functions in `operator-ui/api/`:
+
+- `POST /shorten` creates a link (`/api/shorten.js`).
+- `GET /r/<code>` redirects (`/api/r/[code].js`).
+
+Both use a Redis store through the environment variables `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`). To enable them, open the Vercel dashboard, select the `operator-ui` project, go to **Storage**, create a Redis/KV store and press **Connect**. Vercel adds the variables and the next deploy picks them up. Without the store, `/shorten` returns 503 and the page uses the browser fallback link.
+
+The Java services need another host (or a local machine) if you want the live REST API and the full URL shortener service. After you host them, set `VITE_API_BASE` in Vercel to the orchestrator URL. The page calls `/smoke/api/links` on that host for the shortener; put both behind the same domain or adjust `api.ts`.
 
 ---
 
@@ -222,6 +236,8 @@ agentic-sdlc-shortener/
 ├── orchestrator-core/        Java 21 Spring Boot orchestrator (REST API, CLI, engine)
 ├── services/url-shortener/   Java 21 Spring Boot URL shortener (JPA, Redis, Resilience4j)
 ├── operator-ui/              React + Vite + TypeScript console
+│   ├── api/                  Vercel serverless shortener (/shorten, /r/<code>)
+│   ├── vercel.json           rewrites for the serverless shortener
 │   └── src/
 │       ├── App.tsx           one-page console
 │       ├── api.ts            REST client with demo fallback

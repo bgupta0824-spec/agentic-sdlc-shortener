@@ -24,6 +24,10 @@ async function postJson<T>(
       body: JSON.stringify(body),
     });
     if (!res.ok) {
+      if (res.status === 503) {
+        // Service is up but its backend store is not connected: use the fallback.
+        return { ok: false, error: networkError, unavailable: true };
+      }
       const text = await res.text();
       try {
         const parsed = JSON.parse(text) as { error?: string; message?: string };
@@ -124,14 +128,24 @@ export async function shortenLink(targetUrl: string, alias: string): Promise<Api
   if (alias.trim()) {
     payload.alias = alias.trim();
   }
-  const result = await postJson<ShortLink>(
+  const live = await postJson<ShortLink>(
     `${API_BASE}/smoke/api/links`,
     payload,
     { 'Idempotency-Key': crypto.randomUUID() },
     'The URL shortener is not reachable on port 8081.',
   );
-  if (result.unavailable) {
-    return shortenDemoLink(targetUrl, alias);
+  if (!live.unavailable) {
+    return live;
   }
-  return result;
+
+  // On a deployed page, try the Vercel serverless shortener (short /r/<code> links).
+  const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (!isLocal) {
+    const hosted = await postJson<ShortLink>('/shorten', payload, {}, 'The hosted shortener is not available.');
+    if (!hosted.unavailable) {
+      return hosted;
+    }
+  }
+
+  return shortenDemoLink(targetUrl, alias);
 }

@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/shorten", "destination": "/api/shorten" },
+    { "source": "/r/:code", "destination": "/api/r/:code" }
+  ]
+}

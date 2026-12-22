@@ -302,7 +302,10 @@ export default function App() {
     <div className="page">
       <header className="header">
         <div>
-          <h1>Agentic SDLC Demo</h1>
+          <h1>
+            Agentic Software Engineering System
+            <span className="title-sub">URL Shortener</span>
+          </h1>
           <p className="sub">
             A requirement goes through the software lifecycle step by step. A person approves high
             impact steps.
@@ -331,8 +334,8 @@ export default function App() {
       {source === 'demo' && (
         <div className="banner info">
           Demo mode: no backend server is connected. The recorded runs are built into this page,
-          and scenario runs, approvals and short links run in your browser. To use the real API,
-          set VITE_API_BASE to its URL and deploy again.
+          and scenario runs and approvals run in your browser. Short links use the hosted
+          shortener when its store is connected, or stay in your browser otherwise.
         </div>
       )}
 
@@ -498,7 +501,7 @@ export default function App() {
         <h2>Try the URL shortener</h2>
         <p className="muted">
           {source === 'demo'
-            ? 'This is a static demo of the service the pipeline builds. The short link works in any browser and opens the long URL.'
+            ? 'This is a static demo of the service the pipeline builds. Short links work in any browser: the hosted shortener makes short /r/<code> links, or the page falls back to a self-contained link.'
             : 'This is the service the pipeline builds. The short link works on this computer only.'}
         </p>
         <div className="form-row">

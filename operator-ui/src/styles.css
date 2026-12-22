@@ -37,6 +37,15 @@ input {
 h1 {
   margin: 0 0 4px;
   font-size: 22px;
+  line-height: 1.25;
+}
+
+.title-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 h2 {
@@ -51,6 +60,16 @@ h3 {
 
 p {
   margin: 0 0 10px;
+}
+
+.sub,
+.muted,
+.notice,
+.banner,
+.audit-note,
+.result-text,
+.short-result {
+  overflow-wrap: anywhere;
 }
 
 code {
@@ -209,6 +228,7 @@ code {
   border-radius: 8px;
   padding: 6px 10px;
   cursor: pointer;
+  color: var(--text);
 }
 
 .run-item.active {
@@ -228,6 +248,7 @@ code {
   font-weight: 600;
   border: 1px solid var(--border);
   white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .tag.status-completed,
@@ -437,11 +458,107 @@ code {
 
 .short-result a {
   color: var(--accent);
+  word-break: break-all;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 760px) {
+  .page {
+    padding: 14px 10px 36px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .card {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
   .lane {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+
+  .scenario-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .run-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .run-item {
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+  }
+
+  .run-id {
+    overflow-wrap: anywhere;
+  }
+
+  .form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-row label,
+  .form-row label.grow {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .form-row input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .form-row .btn {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions .btn {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .result-head {
+    flex-wrap: wrap;
+  }
+
+  .audit-time {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .stage {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 420px) {
+  h1 {
+    font-size: 18px;
+  }
+
+  .title-sub {
+    font-size: 13px;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .btn {
+    padding: 9px 12px;
   }
 }
