@@ -1,3 +1,4 @@
+import { decideDemoApproval, demoWorkspace, shortenDemoLink, startDemoScenario } from './demoApi';
 import type { DecisionRecord, RunState, WorkspaceData } from './types';
 
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? '';
@@ -6,15 +7,8 @@ export interface ApiResult<T> {
   ok: boolean;
   data?: T;
   error?: string;
-}
-
-async function readError(res: Response): Promise<string> {
-  try {
-    const body = (await res.json()) as { error?: string; message?: string };
-    return body.error ?? body.message ?? `HTTP ${res.status}`;
-  } catch {
-    return `HTTP ${res.status}`;
-  }
+  /** True when the request did not reach a working API and the local demo was used instead. */
+  unavailable?: boolean;
 }
 
 async function postJson<T>(
@@ -30,24 +24,36 @@ async function postJson<T>(
       body: JSON.stringify(body),
     });
     if (!res.ok) {
-      return { ok: false, error: await readError(res) };
+      const text = await res.text();
+      try {
+        const parsed = JSON.parse(text) as { error?: string; message?: string };
+        if (parsed && (parsed.error || parsed.message)) {
+          return { ok: false, error: parsed.error ?? parsed.message };
+        }
+      } catch {
+        // The host answered with something that is not the API (for example a static 404 page).
+      }
+      return { ok: false, error: networkError, unavailable: true };
     }
     return { ok: true, data: (await res.json()) as T };
   } catch {
-    return { ok: false, error: networkError };
+    return { ok: false, error: networkError, unavailable: true };
   }
 }
 
-/** Loads runs and their audit logs from orchestrator-core. Returns null when unreachable. */
+/**
+ * Loads runs and their audit logs from orchestrator-core. When the API is not
+ * reachable, returns the recorded runs that are built into the page.
+ */
 export async function fetchWorkspace(): Promise<WorkspaceData | null> {
   try {
     const res = await fetch(`${API_BASE}/api/runs`, { headers: { Accept: 'application/json' } });
     if (!res.ok) {
-      return null;
+      return demoWorkspace();
     }
     const runs = (await res.json()) as RunState[];
     if (!Array.isArray(runs)) {
-      return null;
+      return demoWorkspace();
     }
     const audits: Record<string, DecisionRecord[]> = {};
     await Promise.all(
@@ -62,15 +68,15 @@ export async function fetchWorkspace(): Promise<WorkspaceData | null> {
         }
       }),
     );
-    return { runs, audits };
+    return { runs, audits, demo: false };
   } catch {
-    return null;
+    return demoWorkspace();
   }
 }
 
 export type ApprovalAction = 'approve' | 'reject';
 
-export function decideApproval(
+export async function decideApproval(
   runId: string,
   gateId: string,
   action: ApprovalAction,
@@ -80,38 +86,52 @@ export function decideApproval(
   const url = `${API_BASE}/api/runs/${encodeURIComponent(runId)}/approvals/${encodeURIComponent(
     gateId,
   )}/${action}`;
-  return postJson<RunState>(
+  const result = await postJson<RunState>(
     url,
     action === 'reject' ? { approver, reason } : { approver },
     {},
     'The orchestrator API is not reachable.',
   );
+  if (result.unavailable) {
+    return decideDemoApproval(runId, gateId, action, approver, reason);
+  }
+  return result;
 }
 
 /** Starts a fresh demo run for greenfield, brownfield or ambiguous. */
-export function startScenario(scenarioId: string): Promise<ApiResult<RunState>> {
-  return postJson<RunState>(
+export async function startScenario(scenarioId: string): Promise<ApiResult<RunState>> {
+  const result = await postJson<RunState>(
     `${API_BASE}/api/scenarios/${encodeURIComponent(scenarioId)}/run`,
     {},
     {},
     'The orchestrator API is not reachable.',
   );
+  if (result.unavailable) {
+    return startDemoScenario(scenarioId);
+  }
+  return result;
 }
 
 export interface ShortLink {
   code: string;
   targetUrl: string;
+  /** Full short link when the local demo creates it; the API returns code and target only. */
+  shortUrl?: string;
 }
 
-export function shortenLink(targetUrl: string, alias: string): Promise<ApiResult<ShortLink>> {
+export async function shortenLink(targetUrl: string, alias: string): Promise<ApiResult<ShortLink>> {
   const payload: Record<string, string> = { targetUrl };
   if (alias.trim()) {
     payload.alias = alias.trim();
   }
-  return postJson<ShortLink>(
+  const result = await postJson<ShortLink>(
     `${API_BASE}/smoke/api/links`,
     payload,
     { 'Idempotency-Key': crypto.randomUUID() },
     'The URL shortener is not reachable on port 8081.',
   );
+  if (result.unavailable) {
+    return shortenDemoLink(targetUrl, alias);
+  }
+  return result;
 }

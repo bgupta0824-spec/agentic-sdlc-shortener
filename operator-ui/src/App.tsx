@@ -186,7 +186,7 @@ function outcomeText(run: RunState): string {
 
 export default function App() {
   const [data, setData] = useState<WorkspaceData | null>(null);
-  const [online, setOnline] = useState(false);
+  const [source, setSource] = useState<'live' | 'demo' | null>(null);
   const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -198,15 +198,15 @@ export default function App() {
   const [shortError, setShortError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
-    const live = await fetchWorkspace();
-    if (live) {
-      setData(live);
-      setOnline(true);
+    const workspace = await fetchWorkspace();
+    if (workspace) {
+      setData(workspace);
+      setSource(workspace.demo ? 'demo' : 'live');
       setSelectedRunId((current) =>
-        current && live.runs.some((r) => r.runId === current) ? current : current,
+        current && workspace.runs.some((r) => r.runId === current) ? current : current,
       );
     } else {
-      setOnline(false);
+      setSource(null);
     }
   }, []);
 
@@ -309,7 +309,13 @@ export default function App() {
           </p>
         </div>
         <div className="header-right">
-          <span className={online ? 'pill ok' : 'pill bad'}>{online ? 'Live' : 'API offline'}</span>
+          <span
+            className={
+              source === 'live' ? 'pill ok' : source === 'demo' ? 'pill demo' : 'pill bad'
+            }
+          >
+            {source === 'live' ? 'Live' : source === 'demo' ? 'Demo mode' : 'Offline'}
+          </span>
           <button type="button" className="btn ghost" onClick={() => void refresh()}>
             Refresh
           </button>
@@ -322,9 +328,18 @@ export default function App() {
         </div>
       )}
 
-      {!online && (
+      {source === 'demo' && (
+        <div className="banner info">
+          Demo mode: no backend server is connected. The recorded runs are built into this page,
+          and scenario runs, approvals and short links run in your browser. To use the real API,
+          set VITE_API_BASE to its URL and deploy again.
+        </div>
+      )}
+
+      {source === null && (
         <div className="banner bad">
-          The orchestrator API is not reachable on port 8080. Start it, then press Refresh.
+          The orchestrator API is not reachable and the demo data could not load. Press Refresh to
+          try again.
         </div>
       )}
 
@@ -342,7 +357,7 @@ export default function App() {
               <button
                 type="button"
                 className="btn primary"
-                disabled={!online || busy !== null}
+                disabled={source === null || busy !== null}
                 onClick={() => void startRun(scenario)}
               >
                 {busy === scenario.id ? 'Running…' : `Run ${scenario.title.toLowerCase()}`}
@@ -482,7 +497,9 @@ export default function App() {
       <section className="card">
         <h2>Try the URL shortener</h2>
         <p className="muted">
-          This is the service the pipeline builds. The short link works on this computer only.
+          {source === 'demo'
+            ? 'This is a static demo of the service the pipeline builds. The short link works in any browser and opens the long URL.'
+            : 'This is the service the pipeline builds. The short link works on this computer only.'}
         </p>
         <div className="form-row">
           <label className="grow">
@@ -512,11 +529,11 @@ export default function App() {
             <div>
               Short link:{' '}
               <a
-                href={`http://127.0.0.1:8081/${shortLink.code}`}
+                href={shortLink.shortUrl ?? `http://127.0.0.1:8081/${shortLink.code}`}
                 target="_blank"
                 rel="noreferrer"
               >
-                http://127.0.0.1:8081/{shortLink.code}
+                {shortLink.shortUrl ?? `http://127.0.0.1:8081/${shortLink.code}`}
               </a>
             </div>
             <div className="muted">Goes to {shortLink.targetUrl}</div>

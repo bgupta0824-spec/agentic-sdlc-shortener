@@ -42,6 +42,8 @@ export interface DecisionRecord {
 export interface WorkspaceData {
   runs: RunState[];
   audits: Record<string, DecisionRecord[]>;
+  /** True when the data comes from the built-in browser demo, not the REST API. */
+  demo?: boolean;
 }
 
 export const ALL_STAGES = [
