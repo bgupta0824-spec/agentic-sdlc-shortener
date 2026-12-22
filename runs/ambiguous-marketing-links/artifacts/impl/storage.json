@@ -1,0 +1,9 @@
+{
+  "tables" : [ "links", "campaigns", "click_events_retention" ],
+  "indexes" : [ "short_code", "idx_links_created_cursor" ],
+  "retention" : {
+    "retentionDays" : 30,
+    "scrubPii" : true,
+    "consentLog" : true
+  }
+}

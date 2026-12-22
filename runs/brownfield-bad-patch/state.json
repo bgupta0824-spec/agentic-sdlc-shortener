@@ -1,0 +1,24 @@
+{
+  "runId" : "brownfield-bad-patch",
+  "scenarioId" : "brownfield",
+  "mode" : "BROWNFIELD",
+  "currentStage" : "HITL_RELEASE_GATE",
+  "planVersion" : 1,
+  "artifacts" : {
+    "intake/normalized.json" : "72ba69b950389b01736c1a6ac6b0fef55ca48a0d5678cc4b583b54c4443eec3f",
+    "plan/decomposition.json" : "352791235b748ad57582d8357fa4fc56f7efa591116a262798fb5cc12a395cf7",
+    "analysis/codebase.json" : "8c6cb6695ae3018bea9e3ba4b7b760288127f7301d4f6d41e456aedb660bf16c",
+    "analysis/policy.json" : "a32933380ebb8413dcd7b76f9693ecc9c995666b27f42ec1ce20bef1f78e5892",
+    "analysis/merged.json" : "f45f619466a24a8dd910dbb47c2cc0052481aaf8b06abfc8c1b9c01facfdb9d6",
+    "design/architecture.json" : "b4edc491ba609f190020b0236429491a5b6c2ce24e1c65a5b0ab108c093cc664",
+    "impl/api.json" : "8aab0cd338fdd8490adc1e3d36f9252700b24249fcb432f5da0978da5c15e09e",
+    "impl/storage.json" : "34caaca194b9c3c7eb8620ac7f8713541ac14e6c03bfa1a0ae089b9f84809d5a",
+    "impl/changes.json" : "39e541917b69a2299063204be99443cf404b3e45aacf8965c4a694f067a223c6",
+    "impl/analytics.json" : "8ac02d220d67eb694de1d7d6f330eb70aa20e6c9aabe425390c777a44c9f13ec",
+    "impl/merged.json" : "513d383c923056dcb54eede116e5ac1a06707d40a3c7ce60b954ea043672df45",
+    "test/report.json" : "449b0abe7b5e6e9e5bcb8f1df1b06f92be1f51c2d4e32f9f43d29a1110f4a684",
+    "docs/sync.json" : "38081480da63e11d90ef849a241a0cb45152b34cf24c53da7556a17951f4b847"
+  },
+  "pendingApproval" : null,
+  "status" : "ROLLED_BACK"
+}

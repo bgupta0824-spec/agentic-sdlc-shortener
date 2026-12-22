@@ -1,0 +1,8 @@
+{
+  "runId" : "greenfield-url-shortener",
+  "scenarioId" : "greenfield",
+  "mode" : "GREENFIELD",
+  "goal" : "Build the initial URL shortener service",
+  "scope" : [ "POST /api/links with Idempotency-Key", "GET /{code} 302 with Redis cache-aside", "GET /api/links/{code}/stats", "Resilience4j + Actuator health" ],
+  "newService" : true
+}

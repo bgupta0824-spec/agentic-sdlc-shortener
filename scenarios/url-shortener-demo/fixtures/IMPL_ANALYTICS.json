@@ -1,0 +1,10 @@
+{
+  "artifacts": {
+    "impl/analytics.json": {
+      "events": [
+        "link_created",
+        "link_visited"
+      ]
+    }
+  }
+}

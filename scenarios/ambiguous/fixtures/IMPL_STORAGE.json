@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "impl/storage.json": {
+      "tables": [
+        "links",
+        "campaigns",
+        "click_events_retention"
+      ],
+      "indexes": [
+        "short_code",
+        "idx_links_created_cursor"
+      ],
+      "retention": {
+        "retentionDays": 30,
+        "scrubPii": true,
+        "consentLog": true
+      }
+    },
+    "impl/changes.json": {
+      "changes": [
+        {
+          "path": "src/main/java/io/agentic/sdlc/shortener/auth/ConsentGuard.java",
+          "content": "package io.agentic.sdlc.shortener.auth;\n\n// Compliance consent log for marketing link clicks.\nclass ConsentGuard { boolean hasConsent(String visitorId) { return visitorId != null; } }\n"
+        },
+        {
+          "path": "config/retention.yaml",
+          "content": "retentionDays: 30\nscrubPii: true\nconsentLog: true\n"
+        }
+      ]
+    }
+  }
+}

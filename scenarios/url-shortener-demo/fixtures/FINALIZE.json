@@ -1,0 +1,9 @@
+{
+  "artifacts": {
+    "final/summary.json": {
+      "completed": true,
+      "runId": "${runId}",
+      "planVersion": "${planVersion}"
+    }
+  }
+}

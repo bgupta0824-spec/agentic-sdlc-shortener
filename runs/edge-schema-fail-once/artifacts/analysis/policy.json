@@ -1,0 +1,5 @@
+{
+  "violations" : [ ],
+  "checked" : true,
+  "checkedRules" : [ "SEC-001-no-ssrf-redirect", "SEC-003-no-hardcoded-secrets", "API-001-write-endpoint-rate-limit", "API-002-write-endpoint-idempotency" ]
+}

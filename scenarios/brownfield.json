@@ -1,0 +1,46 @@
+{
+  "scenarioId": "brownfield",
+  "title": "Brownfield: TTL, cursor pagination and circuit breaker",
+  "description": "Extend the existing service. Shows impact analysis, a contract re-plan, a migration gate, a simulated bad patch rolled back to the snapshot, and re-approval on the next run.",
+  "faultInjection": [],
+  "runs": [
+    {
+      "runId": "brownfield-bad-patch",
+      "mode": "BROWNFIELD",
+      "goal": "Add TTL/expiration, cursor pagination and a circuit breaker. Simulate a bad patch that a reviewer rejects at the release gate.",
+      "approvalPlan": [
+        {
+          "stage": "IMPL_BARRIER",
+          "action": "approve",
+          "approver": "db-owner",
+          "note": "Migration V2 (expires_at column, cursor index) reviewed and approved."
+        },
+        {
+          "stage": "HITL_RELEASE_GATE",
+          "action": "reject",
+          "approver": "release-manager",
+          "reason": "Simulated bad patch found in diff. Roll back to the snapshot."
+        }
+      ]
+    },
+    {
+      "runId": "brownfield-retry",
+      "mode": "BROWNFIELD",
+      "goal": "Re-run the brownfield change after rollback: TTL/expiration, cursor pagination and circuit breaker with re-approval.",
+      "approvalPlan": [
+        {
+          "stage": "IMPL_BARRIER",
+          "action": "approve",
+          "approver": "db-owner",
+          "note": "Re-approval: migration V2 after rollback."
+        },
+        {
+          "stage": "HITL_RELEASE_GATE",
+          "action": "approve",
+          "approver": "release-manager",
+          "note": "Re-approval: corrected patch after rollback and planVersion 1."
+        }
+      ]
+    }
+  ]
+}

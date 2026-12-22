@@ -1,0 +1,8 @@
+{
+  "artifacts": {
+    "analysis/policy.json": {
+      "violations": [],
+      "checked": true
+    }
+  }
+}

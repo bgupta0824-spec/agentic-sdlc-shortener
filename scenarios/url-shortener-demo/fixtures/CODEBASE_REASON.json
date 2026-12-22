@@ -1,0 +1,10 @@
+{
+  "artifacts": {
+    "analysis/codebase.json": {
+      "files": [
+        "src/main/java/App.java"
+      ],
+      "findings": []
+    }
+  }
+}

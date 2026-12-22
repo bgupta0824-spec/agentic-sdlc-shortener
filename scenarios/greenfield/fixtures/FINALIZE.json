@@ -1,0 +1,10 @@
+{
+  "artifacts": {
+    "final/summary.json": {
+      "completed": true,
+      "runId": "greenfield-url-shortener",
+      "planVersion": 0,
+      "summary": "Initial URL shortener service built, tested and released."
+    }
+  }
+}

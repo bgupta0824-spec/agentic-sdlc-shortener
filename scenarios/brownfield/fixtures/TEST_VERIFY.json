@@ -1,0 +1,8 @@
+{
+  "failure": {
+    "kind": "CONTRACT_INVALIDATED",
+    "violations": [
+      "MISSING_CURSOR_PAGINATION_CONTRACT"
+    ]
+  }
+}

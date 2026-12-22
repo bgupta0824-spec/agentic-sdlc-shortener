@@ -1,0 +1,20 @@
+{
+  "runId" : "greenfield-url-shortener",
+  "scenarioId" : "greenfield",
+  "title" : "Greenfield: initial URL shortener service",
+  "mode" : "GREENFIELD",
+  "goal" : "Build the initial URL shortener service with idempotent create, cached 302 redirect, stats, resilience and tests.",
+  "status" : "COMPLETED",
+  "currentStage" : "FINALIZE",
+  "planVersion" : 0,
+  "artifactCount" : 14,
+  "pendingApproval" : null,
+  "approvalDecisions" : [ {
+    "gateId" : "greenfield-url-shortener-HITL_RELEASE_GATE",
+    "stage" : "HITL_RELEASE_GATE",
+    "ruleId" : "HITL-003-release-gate",
+    "action" : "approve",
+    "approver" : "release-manager",
+    "note" : "Initial release approved: unit, controller and H2 integration tests passed."
+  } ]
+}

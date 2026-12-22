@@ -1,0 +1,14 @@
+{
+  "artifacts": {
+    "impl/storage.json": {
+      "tables": [
+        "links",
+        "idempotency_keys"
+      ],
+      "indexes": [
+        "short_code",
+        "idempotency idem_key (pk)"
+      ]
+    }
+  }
+}

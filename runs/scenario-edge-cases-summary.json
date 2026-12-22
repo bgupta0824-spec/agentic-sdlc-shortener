@@ -1,0 +1,65 @@
+{
+  "scenarioId" : "edge-cases",
+  "title" : "Edge cases: fault injection proofs",
+  "description" : "Fault injections layered on recorded fixtures: bounded retry on malformed output, SSRF policy block, and stale HITL checkpoint invalidation. CACHE_DOWN is covered by the shortener service tests.",
+  "faultInjectionCatalog" : [ "CACHE_DOWN", "STALE_HITL_APPROVAL", "SCHEMA_FAIL_ONCE", "SSRF_URL_IN_SPEC" ],
+  "executedAt" : "2026-12-21T22:38:45.263108700Z",
+  "runs" : [ {
+    "runId" : "edge-schema-fail-once",
+    "scenarioId" : "greenfield",
+    "title" : "Edge cases: fault injection proofs",
+    "mode" : "GREENFIELD",
+    "goal" : "Prove bounded schema retry with strict template, then normal completion.",
+    "faults" : [ "SCHEMA_FAIL_ONCE@CODEBASE_REASON" ],
+    "status" : "COMPLETED",
+    "currentStage" : "FINALIZE",
+    "planVersion" : 0,
+    "artifactCount" : 14,
+    "pendingApproval" : null,
+    "approvalDecisions" : [ {
+      "gateId" : "edge-schema-fail-once-HITL_RELEASE_GATE-v0",
+      "stage" : "HITL_RELEASE_GATE",
+      "ruleId" : "HITL-003-release-gate",
+      "planVersion" : 0,
+      "artifactHash" : "536e286d319b1a0a05a068e0adcb0051bf9332bca5c5d8dc03a87a6d39433348",
+      "action" : "approve",
+      "approver" : "release-manager"
+    } ]
+  }, {
+    "runId" : "edge-ssrf-spec",
+    "scenarioId" : "greenfield",
+    "title" : "Edge cases: fault injection proofs",
+    "mode" : "GREENFIELD",
+    "goal" : "Prove SEC-001 blocks a private redirect target injected into the design artifact.",
+    "faults" : [ "SSRF_URL_IN_SPEC@ARCHITECT" ],
+    "status" : "FAILED",
+    "currentStage" : "ARCHITECT",
+    "planVersion" : 0,
+    "artifactCount" : 5,
+    "pendingApproval" : null,
+    "approvalDecisions" : [ ]
+  }, {
+    "runId" : "edge-stale-hitl",
+    "scenarioId" : "greenfield",
+    "title" : "Edge cases: fault injection proofs",
+    "mode" : "GREENFIELD",
+    "goal" : "Prove an approval for a stale planVersion checkpoint is rejected and the gate is invalidated.",
+    "faults" : [ "STALE_HITL_APPROVAL@HITL_RELEASE_GATE" ],
+    "status" : "FAILED",
+    "currentStage" : "HITL_RELEASE_GATE",
+    "planVersion" : 1,
+    "artifactCount" : 12,
+    "pendingApproval" : null,
+    "approvalDecisions" : [ {
+      "gateId" : "edge-stale-hitl-HITL_RELEASE_GATE-v0",
+      "stage" : "HITL_RELEASE_GATE",
+      "action" : "stale-approval",
+      "approver" : "release-manager",
+      "checkpointPlanVersion" : 0,
+      "currentPlanVersion" : 1,
+      "rejected" : true,
+      "reason" : "STALE_HITL_APPROVAL",
+      "error" : "Stale HITL checkpoint for gate edge-stale-hitl-HITL_RELEASE_GATE-v0: planVersion 0 != 1 or artifact hash changed; gate invalidated"
+    } ]
+  } ]
+}

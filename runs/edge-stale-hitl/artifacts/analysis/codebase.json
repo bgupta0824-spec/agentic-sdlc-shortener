@@ -1,0 +1,9 @@
+{
+  "files" : [ ],
+  "findings" : [ "No existing service code. Clean greenfield layout under services/url-shortener." ],
+  "impactAnalysis" : {
+    "created" : [ "services/url-shortener" ],
+    "modified" : [ ],
+    "existingRisk" : "none"
+  }
+}

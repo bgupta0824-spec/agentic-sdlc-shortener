@@ -1,0 +1,20 @@
+{
+  "artifacts": {
+    "plan/decomposition.json": {
+      "tasks": [
+        "design",
+        "api",
+        "storage",
+        "analytics",
+        "tests",
+        "docs"
+      ],
+      "contracts": {
+        "redirectValidation": true,
+        "dbIndexes": [
+          "short_code"
+        ]
+      }
+    }
+  }
+}

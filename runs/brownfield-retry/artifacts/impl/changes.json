@@ -1,0 +1,9 @@
+{
+  "changes" : [ {
+    "path" : "db/migrations/V2__ttl_and_cursor_index.sql",
+    "content" : "ALTER TABLE links ADD COLUMN expires_at TIMESTAMPTZ;\nCREATE INDEX idx_links_created_cursor ON links (created_at, id);"
+  }, {
+    "path" : "services/url-shortener/src/main/resources/application.yml",
+    "content" : "shortener:\n  cache-ttl-seconds: 600\n  pagination:\n    default-limit: 50\nresilience4j:\n  circuitbreaker:\n    instances:\n      storage:\n        slidingWindowSize: 10\n      cache:\n        slidingWindowSize: 10\n"
+  } ]
+}

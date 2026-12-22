@@ -1,0 +1,21 @@
+{
+  "runId" : "demo-brownfield",
+  "scenarioId" : "brownfield",
+  "mode" : "BROWNFIELD",
+  "currentStage" : "IMPL_BARRIER",
+  "planVersion" : 0,
+  "artifacts" : {
+    "intake/normalized.json" : "72ba69b950389b01736c1a6ac6b0fef55ca48a0d5678cc4b583b54c4443eec3f",
+    "plan/decomposition.json" : "352791235b748ad57582d8357fa4fc56f7efa591116a262798fb5cc12a395cf7",
+    "analysis/codebase.json" : "8c6cb6695ae3018bea9e3ba4b7b760288127f7301d4f6d41e456aedb660bf16c",
+    "analysis/policy.json" : "a32933380ebb8413dcd7b76f9693ecc9c995666b27f42ec1ce20bef1f78e5892",
+    "analysis/merged.json" : "f45f619466a24a8dd910dbb47c2cc0052481aaf8b06abfc8c1b9c01facfdb9d6",
+    "design/architecture.json" : "dc9c98b2d48294779814abbc2bf78ec07d0d65885bdf9d379f0f79aa96a846bb",
+    "impl/api.json" : "8aab0cd338fdd8490adc1e3d36f9252700b24249fcb432f5da0978da5c15e09e",
+    "impl/changes.json" : "39e541917b69a2299063204be99443cf404b3e45aacf8965c4a694f067a223c6",
+    "impl/storage.json" : "34caaca194b9c3c7eb8620ac7f8713541ac14e6c03bfa1a0ae089b9f84809d5a",
+    "impl/analytics.json" : "8ac02d220d67eb694de1d7d6f330eb70aa20e6c9aabe425390c777a44c9f13ec"
+  },
+  "pendingApproval" : null,
+  "status" : "ROLLED_BACK"
+}

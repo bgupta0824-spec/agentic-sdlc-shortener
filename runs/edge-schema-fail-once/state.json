@@ -1,0 +1,25 @@
+{
+  "runId" : "edge-schema-fail-once",
+  "scenarioId" : "greenfield",
+  "mode" : "GREENFIELD",
+  "currentStage" : "FINALIZE",
+  "planVersion" : 0,
+  "artifacts" : {
+    "intake/normalized.json" : "22def1054410c21fa57ccda89b9ea7f0bf309c198a0327223fffc4fdc4557ed1",
+    "plan/decomposition.json" : "2e75201429fc5f00e5be854d2b0ad15882e303c8032f82a81b0680878211c4f3",
+    "analysis/codebase.json" : "9df973cc8ad1f2da270ae67e1d20e43a34a6f447d7a6c7b001f44f3e7a19d89b",
+    "analysis/policy.json" : "55f6ee072de10ba100887ec88fdc5fdf0117b91be78bf26fd5b094e005f31d03",
+    "analysis/merged.json" : "f45f619466a24a8dd910dbb47c2cc0052481aaf8b06abfc8c1b9c01facfdb9d6",
+    "design/architecture.json" : "e24777489c715af33fac1af2ed39fb69ef48ba41ac363b9c8f310a312a80a117",
+    "impl/api.json" : "09335cbaf1593f142cce1fb7e77b92c9be7121226f5c7f86bf0b62645ffad5bf",
+    "impl/storage.json" : "58b07ebbf3fa346012186d57f52ac55fac09de98cd95045a695057544502653b",
+    "impl/analytics.json" : "99ba156cd14b429d5d5c77a6ee1f336341cb08cf4639676c6c0f3b9097fe55c6",
+    "impl/merged.json" : "513d383c923056dcb54eede116e5ac1a06707d40a3c7ce60b954ea043672df45",
+    "test/report.json" : "a37e66187b36324072f9ff91783b388403961cc082aac2090585f901839ca0a3",
+    "docs/sync.json" : "a1b18c1f124bb242a2719230a003222c25aa0009e43b1cf9533edc0a8ae582e9",
+    "release/gate.json" : "0f8f0e03300112595b4c32a35b710b86cb245e05fc288188eafc10080691973e",
+    "final/summary.json" : "fe147f88789af42323dab02b357cd905c16d53399b35571bd2ab86707bea2153"
+  },
+  "pendingApproval" : null,
+  "status" : "COMPLETED"
+}

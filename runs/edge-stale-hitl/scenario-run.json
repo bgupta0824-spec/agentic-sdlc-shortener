@@ -1,0 +1,24 @@
+{
+  "runId" : "edge-stale-hitl",
+  "scenarioId" : "greenfield",
+  "title" : "Edge cases: fault injection proofs",
+  "mode" : "GREENFIELD",
+  "goal" : "Prove an approval for a stale planVersion checkpoint is rejected and the gate is invalidated.",
+  "faults" : [ "STALE_HITL_APPROVAL@HITL_RELEASE_GATE" ],
+  "status" : "FAILED",
+  "currentStage" : "HITL_RELEASE_GATE",
+  "planVersion" : 1,
+  "artifactCount" : 12,
+  "pendingApproval" : null,
+  "approvalDecisions" : [ {
+    "gateId" : "edge-stale-hitl-HITL_RELEASE_GATE-v0",
+    "stage" : "HITL_RELEASE_GATE",
+    "action" : "stale-approval",
+    "approver" : "release-manager",
+    "checkpointPlanVersion" : 0,
+    "currentPlanVersion" : 1,
+    "rejected" : true,
+    "reason" : "STALE_HITL_APPROVAL",
+    "error" : "Stale HITL checkpoint for gate edge-stale-hitl-HITL_RELEASE_GATE-v0: planVersion 0 != 1 or artifact hash changed; gate invalidated"
+  } ]
+}

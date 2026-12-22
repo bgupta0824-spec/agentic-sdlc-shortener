@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "test/report.json": {
+      "passed": true,
+      "invalidatedContracts": [
+        "MISSING_CURSOR_PAGINATION_CONTRACT resolved in planVersion 1"
+      ],
+      "testsRun": 61,
+      "suites": [
+        "unit",
+        "controller",
+        "H2 integration",
+        "expiry",
+        "cursor pagination",
+        "circuit breaker fallback"
+      ]
+    }
+  }
+}

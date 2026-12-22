@@ -1,0 +1,10 @@
+{
+  "gateId" : "edge-schema-fail-once-HITL_RELEASE_GATE-v0",
+  "runId" : "edge-schema-fail-once",
+  "ruleId" : "HITL-003-release-gate",
+  "stage" : "HITL_RELEASE_GATE",
+  "decision" : "APPROVED",
+  "approver" : "release-manager",
+  "reason" : null,
+  "decidedAt" : "2026-12-21T22:38:44.759327400Z"
+}

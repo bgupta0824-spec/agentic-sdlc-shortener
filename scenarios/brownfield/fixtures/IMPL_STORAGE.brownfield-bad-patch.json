@@ -1,0 +1,35 @@
+{
+  "artifacts": {
+    "impl/storage.json": {
+      "tables": [
+        "links",
+        "idempotency_keys"
+      ],
+      "indexes": [
+        "short_code",
+        "idx_links_created_cursor"
+      ],
+      "indexPlan": [
+        "CREATE INDEX idx_links_created_cursor ON links (created_at, id)"
+      ]
+    },
+    "impl/changes.json": {
+      "changes": [
+        {
+          "path": "db/migrations/V2__ttl_and_cursor_index.sql",
+          "content": "ALTER TABLE links ADD COLUMN expires_at TIMESTAMPTZ;\nCREATE INDEX idx_links_created_cursor ON links (created_at, id);"
+        },
+        {
+          "path": "services/url-shortener/src/main/resources/application.yml",
+          "content": "shortener:\n  cache-ttl-seconds: 600\n  pagination:\n    default-limit: 50\nresilience4j:\n  circuitbreaker:\n    instances:\n      storage:\n        slidingWindowSize: 10\n      cache:\n        slidingWindowSize: 10\n"
+        }
+      ]
+    }
+  },
+  "patches": [
+    {
+      "path": "src/main/java/io/agentic/sdlc/shortener/service/SimulatedBadPatch.java",
+      "content": "package io.agentic.sdlc.shortener.service;\n\n// SIMULATED BAD PATCH from scenario brownfield: rejected by the release manager.\n// Snapshot rollback must remove this file.\nclass SimulatedBadPatch { void broken() { throw new IllegalStateException(\"simulated bad patch\"); } }\n"
+    }
+  ]
+}

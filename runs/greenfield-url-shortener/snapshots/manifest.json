@@ -1,0 +1,332 @@
+{
+  "run_id" : "greenfield-url-shortener",
+  "created_at" : "2026-12-21T22:18:37.530674200Z",
+  "base_commit" : "HEAD",
+  "source_existed" : true,
+  "files" : [ {
+    "path" : "pom.xml",
+    "sha256" : "671843483f1356457c08fb1b830e584d5fc5d166c52ec17f9d1af187804cc025",
+    "size" : 4026
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/UrlShortenerApplication.java",
+    "sha256" : "8d27a0653b3820debc05e93890ad71a2cc05c8341109585d6ed17a50529f16fe",
+    "size" : 375
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/api/ApiExceptionHandler.java",
+    "sha256" : "997f77735981907b6263acd2f343fbbadd0aaefcc39b345b0de4d4a73444217a",
+    "size" : 3541
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/api/CreateLinkRequest.java",
+    "sha256" : "1eed3e024ebe789c37bc54f7e0fac76e94040ea9535fb2d78f31a6a6659e0762",
+    "size" : 953
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/api/LinkController.java",
+    "sha256" : "72d1d249ec40e3e3f9539ab2949394e4cb1a923396bf26aa5d5a57a14118acd2",
+    "size" : 1782
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/api/LinkResponse.java",
+    "sha256" : "3f21eb27ca0ed49de1762314116cdfe345b1f7417e61033ec777349c1f788829",
+    "size" : 257
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/api/LinkStatsResponse.java",
+    "sha256" : "9d4fd18278febc3548d4dbd4cd37966041e2a9ab64503d17a763069e252d103f",
+    "size" : 280
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/config/AppConfig.java",
+    "sha256" : "b3438832dbc17ee764e13852a131591b9657a06c6d151bbf8c6c75f19d1cbab4",
+    "size" : 312
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/domain/IdempotencyEntity.java",
+    "sha256" : "f8ad63c4fdea69d30ad05c314136c989f14eb97628ee8653ead19aaadfd00ef4",
+    "size" : 1282
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/domain/LinkEntity.java",
+    "sha256" : "b4b3e875f8c50ad359f251348a1ada1d35e48387a47099eab930da750226d921",
+    "size" : 2111
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/error/AliasConflictException.java",
+    "sha256" : "f5f79b2b37bf49138ca7598725d37fd71ea9c20168d2e808493dc44fcf940012",
+    "size" : 234
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/error/IdempotencyConflictException.java",
+    "sha256" : "83217d94836df26562c179c2b07163741512718406981e445fe5500e4f4b11d9",
+    "size" : 268
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/error/InvalidUrlException.java",
+    "sha256" : "744dbe94c74adcf9fd4d030a6a7014fa42f21686136aac6724a2316718035402",
+    "size" : 238
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/error/LinkExpiredException.java",
+    "sha256" : "f76dbddfe3912bf016ca061ee3a810678719f43b278a077f6fcb966b912111cb",
+    "size" : 225
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/error/LinkNotFoundException.java",
+    "sha256" : "e84432cacf7ce6d416b4daf1bb31a9498c43a5e0589e1c36ceb90b6a21968532",
+    "size" : 216
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/error/ServiceUnavailableException.java",
+    "sha256" : "2ae093aca39a9d45e789d7a210c1fdd98b90e1a26bc2824bdf85a82f438023fa",
+    "size" : 350
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/repository/IdempotencyRepository.java",
+    "sha256" : "329186b9a3369bd12e957d9761e78b8cd74e76b8ac6ccbe12a34972ad58d4c6b",
+    "size" : 261
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/repository/LinkRepository.java",
+    "sha256" : "48e5df58167a1bbb38e204d3f9f07f1a69edaa90f39bacc4fa1a59a191a44b9a",
+    "size" : 678
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/service/InMemoryLinkCache.java",
+    "sha256" : "a45ddb09f672c87c8cbf762d590960977b1164231d5255491e84d4de6487e036",
+    "size" : 1403
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/service/LinkCache.java",
+    "sha256" : "0700a3ab854f70c2308f3f9adad0001f90acac2cf3ebedb351beccdc5476cd0b",
+    "size" : 344
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/service/LinkService.java",
+    "sha256" : "9ae236936c5d4955586e3bead208aeecd801542bc180ed4ad3acd900b63800de",
+    "size" : 8558
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/service/LinkStorage.java",
+    "sha256" : "5c07e138ceec6608502de030a89984d802312eac82e42a7039bf3b9d38891779",
+    "size" : 3135
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/service/RandomShortCodeGenerator.java",
+    "sha256" : "10dcb4e1f98683e691c8e2de3534a4ceeb6fca57825ee6eaf03b8869be7eb2f4",
+    "size" : 1025
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/service/RedisLinkCache.java",
+    "sha256" : "075ac5d3efcf081c8a2f370889ad50077227280ca46101bcc475944332834c40",
+    "size" : 2051
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/service/ShortCodeGenerator.java",
+    "sha256" : "e4762a85273e792cd7abc1490fa61b6374094ab3903275aeae3601cba24b709f",
+    "size" : 185
+  }, {
+    "path" : "src/main/java/io/agentic/sdlc/shortener/service/UrlValidator.java",
+    "sha256" : "c3580a89ce2748e4a20a0b0d6eb3fd262af02e3a60b890856e863e89e059d17e",
+    "size" : 5718
+  }, {
+    "path" : "src/main/resources/application.yml",
+    "sha256" : "9874655c0c239bd35d382a84f7e94322cf879c2ba7dd15e32c6259c5c2587d68",
+    "size" : 1501
+  }, {
+    "path" : "src/test/java/io/agentic/sdlc/shortener/LinkApiIntegrationTest.java",
+    "sha256" : "6f244a3782dfa76bf19b0760874464a47ccf4dbada054081e76b8a965fc7dc9e",
+    "size" : 7496
+  }, {
+    "path" : "src/test/java/io/agentic/sdlc/shortener/PostgresRedisIT.java",
+    "sha256" : "9f6444c37496ca9590f816420c4854cbe237d6f160ac61b35d3223e2e2b7a981",
+    "size" : 5522
+  }, {
+    "path" : "src/test/java/io/agentic/sdlc/shortener/api/LinkControllerTest.java",
+    "sha256" : "86b83f6c60eca5555ce1c4a8cc2e9f01212f94c198cf8dcc41547a109454a9de",
+    "size" : 4757
+  }, {
+    "path" : "src/test/java/io/agentic/sdlc/shortener/service/LinkServiceTest.java",
+    "sha256" : "23357985de08aaeaa43e605b0f5e569be19f97462bb625e9f8fdf9a0b60a20b3",
+    "size" : 9320
+  }, {
+    "path" : "src/test/java/io/agentic/sdlc/shortener/service/UrlValidatorTest.java",
+    "sha256" : "1adc0032d09ec64df5378d5a502eeef3e3d256dac62953ddc5478a4cd117164c",
+    "size" : 1632
+  }, {
+    "path" : "src/test/resources/application-test.yml",
+    "sha256" : "1f4da0f9ef19c5ff272a47dcc35ad767bfc1d165ffd5472f20518dc7a4cfb6d2",
+    "size" : 407
+  }, {
+    "path" : "target/classes/application.yml",
+    "sha256" : "9874655c0c239bd35d382a84f7e94322cf879c2ba7dd15e32c6259c5c2587d68",
+    "size" : 1501
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/UrlShortenerApplication.class",
+    "sha256" : "c48ae60cf36a9ac8a57c51481940fad85c69d95d5e37c630ac5f3dfca135bb4a",
+    "size" : 775
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/api/ApiExceptionHandler.class",
+    "sha256" : "5ac5f2bae97b1deee96fd55fc6a32510e35a85793923e04b784f25b6e9e8222c",
+    "size" : 8640
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/api/CreateLinkRequest.class",
+    "sha256" : "435453f653ed0b35622228e4f315a8e87e8e75d3783f56ead81c912695e45ef0",
+    "size" : 3028
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/api/LinkController.class",
+    "sha256" : "3b61e5a4ce57ffb01bb024ef3f136d3c0164834e316313a1ff1af00b8d3d50db",
+    "size" : 3668
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/api/LinkResponse.class",
+    "sha256" : "e3cabe3f2813429b336f22cf6c98f8715d220fcd5b9674193eef308d06b22c9c",
+    "size" : 2115
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/api/LinkStatsResponse.class",
+    "sha256" : "b6f3a4bd1aa56464b90754ef9a1d3f6586b5fd765142a4a33b501df306ade2f8",
+    "size" : 2283
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/config/AppConfig.class",
+    "sha256" : "ab31f0c53f92d0e620084d7249f8400e403614f866690fbbaae6830fc71a8007",
+    "size" : 608
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/domain/IdempotencyEntity.class",
+    "sha256" : "9452970dced4a07c3686b9db827f7bf9193c2871d46ec6096da9d84d5d7b299f",
+    "size" : 1522
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/domain/LinkEntity.class",
+    "sha256" : "8a238c671d25a75d6de0048b868e8396989382217453596dc3b5a62207343818",
+    "size" : 2478
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/error/AliasConflictException.class",
+    "sha256" : "a61a24f400b9022a33a24c3b155370bc1125a5eab0da43d3bcb4993b77f37886",
+    "size" : 459
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/error/IdempotencyConflictException.class",
+    "sha256" : "23efc71923b5feaceb64cac0994d3f9b9dc230337d5de0c601a92284c029ea73",
+    "size" : 477
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/error/InvalidUrlException.class",
+    "sha256" : "079a2f3bb8db5fe47710fc5d2736780fc31a142fb351233f279042491f43ef6b",
+    "size" : 450
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/error/LinkExpiredException.class",
+    "sha256" : "97e4d62b039bfc34a94dfb27718b6268a0aa1c077607419016552ac6e37640c2",
+    "size" : 453
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/error/LinkNotFoundException.class",
+    "sha256" : "3fb9e67458a16982f5feb792eb715f6c39789077fbb1ffd81c897e1a4aa1f612",
+    "size" : 456
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/error/ServiceUnavailableException.class",
+    "sha256" : "4023b5041b37ca492616dccc07e95c41b73fda3c5b622474c6d6f85b105e17f0",
+    "size" : 663
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/repository/IdempotencyRepository.class",
+    "sha256" : "f05b8fc40ca15d7f9ecdabd7b6a073287f159f95a7ddfb5e91d83e70ab26f9bb",
+    "size" : 389
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/repository/LinkRepository.class",
+    "sha256" : "b6bffb19b8abe264df1faf4925b01abf55a75173d3011ae311e08c778cd4b3b6",
+    "size" : 1035
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/service/InMemoryLinkCache$Entry.class",
+    "sha256" : "dd42ef6755e31437aa500b0aad605f3a6a05aa03c7827f3a5479018b67b5dc04",
+    "size" : 1964
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/service/InMemoryLinkCache.class",
+    "sha256" : "c57d6efb0b5acd7350d29cb3244e9cf6475a47a910af2a5841cd9b63a8dc24e7",
+    "size" : 2486
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/service/LinkCache.class",
+    "sha256" : "2db6568651fe656137717d613bd91db58e5f9671181b70fc5ceed77d4d91dd5c",
+    "size" : 474
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/service/LinkService.class",
+    "sha256" : "dc9e0aa0c229b399ee25f5ecabdffae535b03b9c684bc90520d093430d156341",
+    "size" : 13424
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/service/LinkStorage.class",
+    "sha256" : "003ba228afcfe39347002411e1b0cb5d10daff9d0379e039940d06bf069964bb",
+    "size" : 4534
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/service/RandomShortCodeGenerator.class",
+    "sha256" : "20390a92aae8ec0c7d6959bb9e95e4d7faef4000120d2bc4f2327e568e85863b",
+    "size" : 1618
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/service/RedisLinkCache.class",
+    "sha256" : "c0f6c9ce622c690dadf3d0282bbd11290181e95b512af696a0547b00343967b2",
+    "size" : 3565
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/service/ShortCodeGenerator.class",
+    "sha256" : "407063b4c50343b098698726fb869ad680731b48230ee98a533354d056ef0735",
+    "size" : 193
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/service/UrlValidator$Cidr.class",
+    "sha256" : "1929b7d597b8338c0c35538403d24783913aa0a843587558c6b1807651ac6ac3",
+    "size" : 1977
+  }, {
+    "path" : "target/classes/io/agentic/sdlc/shortener/service/UrlValidator.class",
+    "sha256" : "ed22e81e3c4f85a5a17283f8ce3d1714f8f21938c332298289109b15d2a35a0e",
+    "size" : 6997
+  }, {
+    "path" : "target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst",
+    "sha256" : "4eb0c19e87ab0df00ecd859390cf346f8e380a2d7c21f9a3eb8ef4b8905aaa2f",
+    "size" : 1536
+  }, {
+    "path" : "target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst",
+    "sha256" : "e15e2b2158e0c771c7d160dcf3a4657885a1a24da33753439e00676e4c6ff2a6",
+    "size" : 5314
+  }, {
+    "path" : "target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst",
+    "sha256" : "e495c822333fc41d72319d82b2645dea977e72cc77eae8f326c0170918b45254",
+    "size" : 423
+  }, {
+    "path" : "target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst",
+    "sha256" : "68581ef47680c7605a87d046ca000e6e02fcded938b19ed0e48fd932656fa20c",
+    "size" : 1051
+  }, {
+    "path" : "target/surefire-reports/TEST-io.agentic.sdlc.shortener.LinkApiIntegrationTest.xml",
+    "sha256" : "1e89b7cd8711b1c279e7825ff24fbdec81d71ee40c6563996272a249190d8cba",
+    "size" : 45425
+  }, {
+    "path" : "target/surefire-reports/TEST-io.agentic.sdlc.shortener.api.LinkControllerTest.xml",
+    "sha256" : "5700b684af669adcd9df9a45f25141674fccf0e207abc8ed00979f0d045775a8",
+    "size" : 40416
+  }, {
+    "path" : "target/surefire-reports/TEST-io.agentic.sdlc.shortener.service.LinkServiceTest.xml",
+    "sha256" : "41c05f4cabb3ad61e84e823e3f24f92fad57ea63eeadf8be60ea698847fafdfb",
+    "size" : 42693
+  }, {
+    "path" : "target/surefire-reports/TEST-io.agentic.sdlc.shortener.service.UrlValidatorTest.xml",
+    "sha256" : "7bcc7163d1c654e20d1d429068ab710bd58e2fa6ede2caa977d66aff1b111220",
+    "size" : 40196
+  }, {
+    "path" : "target/surefire-reports/io.agentic.sdlc.shortener.LinkApiIntegrationTest.txt",
+    "sha256" : "adabc95cdd48e5062cdc70fbaca9697e8c59b3635181fc298fd46e2737e76635",
+    "size" : 350
+  }, {
+    "path" : "target/surefire-reports/io.agentic.sdlc.shortener.api.LinkControllerTest.txt",
+    "sha256" : "fe12bb63d7b00037f5923d625a31148b09cc5d0d38f4f722ddac49852897e4f2",
+    "size" : 350
+  }, {
+    "path" : "target/surefire-reports/io.agentic.sdlc.shortener.service.LinkServiceTest.txt",
+    "sha256" : "050430ec7116d270bca705654fc43a3a4b3c7785369b438175f4ffad47415f37",
+    "size" : 353
+  }, {
+    "path" : "target/surefire-reports/io.agentic.sdlc.shortener.service.UrlValidatorTest.txt",
+    "sha256" : "170090c4efbe02976f854b56ddf7611d9778e29ac13225dbec4203df437f0295",
+    "size" : 355
+  }, {
+    "path" : "target/test-classes/application-test.yml",
+    "sha256" : "1f4da0f9ef19c5ff272a47dcc35ad767bfc1d165ffd5472f20518dc7a4cfb6d2",
+    "size" : 407
+  }, {
+    "path" : "target/test-classes/io/agentic/sdlc/shortener/LinkApiIntegrationTest$ScriptedCodeGenerator.class",
+    "sha256" : "6f284f1497f7fd43f6130811c456455ccf781596bd2adab0ddc5098594ab20e5",
+    "size" : 1518
+  }, {
+    "path" : "target/test-classes/io/agentic/sdlc/shortener/LinkApiIntegrationTest$TestGeneratorConfig.class",
+    "sha256" : "5a2edf30ff396b1fff8cbee70173fddc1aabb13adc25999bb17bcb29915b1000",
+    "size" : 1002
+  }, {
+    "path" : "target/test-classes/io/agentic/sdlc/shortener/LinkApiIntegrationTest.class",
+    "sha256" : "6f0694a2b0b02fb971738265985d76c450ec65c2eb785bde5ca2ac16a326b094",
+    "size" : 10116
+  }, {
+    "path" : "target/test-classes/io/agentic/sdlc/shortener/PostgresRedisIT.class",
+    "sha256" : "486eb182976ef6056d2bbb91c9c3c4379c7f55dbbe906903c1dfdcc8f4825098",
+    "size" : 9431
+  }, {
+    "path" : "target/test-classes/io/agentic/sdlc/shortener/api/LinkControllerTest.class",
+    "sha256" : "cf118af926cf710d7c525b79a9324aa18017dd749815a2166ce9eed0b5f5ecdb",
+    "size" : 7158
+  }, {
+    "path" : "target/test-classes/io/agentic/sdlc/shortener/service/LinkServiceTest.class",
+    "sha256" : "8aa819d387d16afdd5b8472056d1691d61e908fc68de34f437036e19be18b46c",
+    "size" : 13141
+  }, {
+    "path" : "target/test-classes/io/agentic/sdlc/shortener/service/UrlValidatorTest.class",
+    "sha256" : "303c8cd8347948da5db00f9237e5486db34d566daa65e6cf3a774969e0205501",
+    "size" : 2874
+  } ],
+  "checksum" : "1163f5d38fbcb0f368539c49a3671b04dd68a231634dd64e834f747d14bfff7a"
+}

@@ -1,0 +1,30 @@
+{
+  "runId" : "ambiguous-marketing-links",
+  "scenarioId" : "ambiguous",
+  "mode" : "AMBIGUOUS",
+  "goal" : "Make links safer and faster for marketing teams",
+  "ambiguities" : [ {
+    "id" : "AMB-1",
+    "question" : "What does 'safer' mean for links?",
+    "options" : [ "SSRF allowlist + https only", "malware scan", "domain blocklist" ],
+    "assumption" : "Safer = public http/https targets only; private IPs, localhost and numeric IPs rejected."
+  }, {
+    "id" : "AMB-2",
+    "question" : "What does 'faster' mean and for whom?",
+    "options" : [ "redirect p95 < 100ms", "marketing dashboard p95 < 300ms" ],
+    "assumption" : "Faster = redirect p95 < 100ms using Redis cache-aside with TTL cap."
+  }, {
+    "id" : "AMB-3",
+    "question" : "What do marketing teams actually need?",
+    "options" : [ "campaign TTL links", "QR codes", "bulk creation" ],
+    "assumption" : "Marketing needs campaign links with TTL, cursor-paginated listing and click analytics."
+  }, {
+    "id" : "AMB-4",
+    "question" : "Which compliance rules apply?",
+    "options" : [ "30-day retention with PII scrubbing", "indefinite retention" ],
+    "assumption" : "Click data is kept 30 days, PII is scrubbed and a consent log is written."
+  } ],
+  "assumptions" : [ "Safer = public http/https targets only; private IPs, localhost and numeric IPs rejected.", "Faster = redirect p95 < 100ms using Redis cache-aside with TTL cap.", "Marketing needs campaign links with TTL, cursor-paginated listing and click analytics.", "Click data is kept 30 days, PII is scrubbed and a consent log is written." ],
+  "unresolvedQuestions" : 0,
+  "assumptionPolicy" : "Every ambiguity is resolved to an explicit assumption before design."
+}

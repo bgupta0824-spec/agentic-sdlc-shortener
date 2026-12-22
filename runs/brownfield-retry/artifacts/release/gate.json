@@ -1,0 +1,6 @@
+{
+  "released" : true,
+  "gate" : "HITL-003-release-gate",
+  "approver" : "release-manager",
+  "note" : "Brownfield release approved after re-plan"
+}

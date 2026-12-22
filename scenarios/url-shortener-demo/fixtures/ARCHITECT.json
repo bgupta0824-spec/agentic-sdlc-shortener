@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "design/architecture.json": {
+      "components": [
+        "api",
+        "storage",
+        "analytics"
+      ],
+      "contracts": {
+        "redirectValidation": true,
+        "dbIndexes": [
+          "short_code"
+        ]
+      }
+    }
+  }
+}

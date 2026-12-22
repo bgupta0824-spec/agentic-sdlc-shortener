@@ -1,0 +1,13 @@
+{
+  "artifacts": {
+    "analysis/merged.json": {
+      "codebase": true,
+      "policy": true,
+      "conflicts": [],
+      "branches": [
+        "CODEBASE_REASON",
+        "POLICY_PREFLIGHT"
+      ]
+    }
+  }
+}

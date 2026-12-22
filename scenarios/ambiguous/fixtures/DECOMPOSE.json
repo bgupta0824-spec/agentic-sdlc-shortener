@@ -1,0 +1,25 @@
+{
+  "artifacts": {
+    "plan/decomposition.json": {
+      "tasks": [
+        "resolve-ambiguities",
+        "design",
+        "api",
+        "storage",
+        "analytics",
+        "tests",
+        "docs"
+      ],
+      "contracts": {
+        "redirectValidation": true
+      },
+      "assumptions": [
+        "Safer = public http/https targets only; private IPs, localhost and numeric IPs rejected.",
+        "Faster = redirect p95 < 100ms using Redis cache-aside with TTL cap.",
+        "Marketing needs campaign links with TTL, cursor-paginated listing and click analytics.",
+        "Click data is kept 30 days, PII is scrubbed and a consent log is written."
+      ],
+      "note": "Compliance contract missing in planVersion 0; POLICY_PREFLIGHT triggers a compliance re-plan."
+    }
+  }
+}

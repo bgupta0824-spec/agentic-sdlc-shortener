@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: url-shortener
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shortener}
+    username: ${DB_USERNAME:shortener}
+    password: ${DB_PASSWORD:shortener_dev_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+shortener:
+  cache: ${SHORTENER_CACHE:redis}
+  cache-ttl-seconds: 600
+  code-length: 7
+  url:
+    resolve-dns: ${SHORTENER_RESOLVE_DNS:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      storage:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        ignoreExceptions:
+          - org.springframework.dao.DataIntegrityViolationException
+      cache:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+  retry:
+    instances:
+      storage:
+        maxAttempts: 2
+        waitDuration: 100ms
+        ignoreExceptions:
+          - org.springframework.dao.DataIntegrityViolationException
+      cache:
+        maxAttempts: 2
+        waitDuration: 50ms

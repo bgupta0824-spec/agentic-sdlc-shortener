@@ -1,0 +1,41 @@
+{
+  "artifacts": {
+    "analysis/codebase.json": {
+      "files": [
+        "services/url-shortener/src/main/java/io/agentic/sdlc/shortener/api/LinkController.java",
+        "services/url-shortener/src/main/java/io/agentic/sdlc/shortener/service/LinkService.java",
+        "services/url-shortener/src/main/java/io/agentic/sdlc/shortener/service/LinkStorage.java",
+        "services/url-shortener/src/main/java/io/agentic/sdlc/shortener/service/RedisLinkCache.java",
+        "services/url-shortener/src/main/java/io/agentic/sdlc/shortener/domain/LinkEntity.java",
+        "services/url-shortener/src/main/java/io/agentic/sdlc/shortener/repository/LinkRepository.java",
+        "services/url-shortener/src/main/resources/application.yml"
+      ],
+      "findings": [
+        "Existing Spring Boot service uses JPA + Redis cache-aside and Resilience4j already."
+      ],
+      "impactAnalysis": {
+        "risk": "medium",
+        "backwardCompatible": true,
+        "impacted": [
+          {
+            "component": "LinkEntity",
+            "change": "add nullable expires_at column"
+          },
+          {
+            "component": "LinkService",
+            "change": "TTL expiry checks and cache TTL cap"
+          },
+          {
+            "component": "LinkController",
+            "change": "cursor pagination on link listing"
+          },
+          {
+            "component": "LinkStorage / RedisLinkCache",
+            "change": "circuit breaker fallbacks for storage and cache failures"
+          }
+        ],
+        "migrationRequired": true
+      }
+    }
+  }
+}

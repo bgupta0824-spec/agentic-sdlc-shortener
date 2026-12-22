@@ -1,0 +1,10 @@
+{
+  "gateId" : "greenfield-url-shortener-HITL_RELEASE_GATE",
+  "runId" : "greenfield-url-shortener",
+  "ruleId" : "HITL-003-release-gate",
+  "stage" : "HITL_RELEASE_GATE",
+  "decision" : "APPROVED",
+  "approver" : "release-manager",
+  "reason" : null,
+  "decidedAt" : "2026-12-21T22:18:37.641621800Z"
+}

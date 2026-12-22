@@ -1,0 +1,21 @@
+{
+  "scenarioId": "greenfield",
+  "title": "Greenfield: initial URL shortener service",
+  "description": "Build the first URL shortener from an empty service folder, run the tests and pass the release gate.",
+  "faultInjection": [],
+  "runs": [
+    {
+      "runId": "greenfield-url-shortener",
+      "mode": "GREENFIELD",
+      "goal": "Build the initial URL shortener service with idempotent create, cached 302 redirect, stats, resilience and tests.",
+      "approvalPlan": [
+        {
+          "stage": "HITL_RELEASE_GATE",
+          "action": "approve",
+          "approver": "release-manager",
+          "note": "Initial release approved: unit, controller and H2 integration tests passed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "analysis/codebase.json": {
+      "files": [
+        "services/url-shortener (new campaign module)"
+      ],
+      "findings": [
+        "Request is ambiguous. Ambiguities were extracted and resolved to assumptions before design."
+      ],
+      "ambiguityResolution": {
+        "extracted": 4,
+        "assumed": 4,
+        "unresolved": 0
+      }
+    }
+  }
+}

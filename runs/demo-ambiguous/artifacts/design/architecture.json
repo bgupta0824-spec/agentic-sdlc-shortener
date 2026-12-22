@@ -1,0 +1,20 @@
+{
+  "components" : [ "api", "cache", "analytics", "pii-scrubber", "consent-log" ],
+  "contracts" : {
+    "redirectValidation" : true,
+    "dbIndexes" : [ "short_code" ],
+    "ttl" : true,
+    "cursorPagination" : true,
+    "compliance" : {
+      "retentionDays" : 30,
+      "scrubPii" : true,
+      "consentLog" : true
+    }
+  },
+  "assumptionsApplied" : [ "Safer = public http/https targets only; private IPs, localhost and numeric IPs rejected.", "Faster = redirect p95 < 100ms using Redis cache-aside with TTL cap.", "Marketing needs campaign links with TTL, cursor-paginated listing and click analytics.", "Click data is kept 30 days, PII is scrubbed and a consent log is written." ],
+  "goals" : {
+    "safer" : "http/https public targets only",
+    "faster" : "Redis cache-aside, p95 target 100ms",
+    "marketing" : "campaign links with TTL + cursor pagination + click analytics"
+  }
+}

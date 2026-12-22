@@ -1,0 +1,26 @@
+{
+  "runId" : "demo-ambiguous",
+  "scenarioId" : "ambiguous",
+  "mode" : "AMBIGUOUS",
+  "currentStage" : "FINALIZE",
+  "planVersion" : 1,
+  "artifacts" : {
+    "intake/normalized.json" : "825d4821140595cff8437ab5de0d5ee232f8ba70f8b561c4ae1605fe92e45721",
+    "plan/decomposition.json" : "dad4518cc957fc8a6f1968f2d9b883200bf0911bf7db51644e57f6ed4e81260b",
+    "analysis/codebase.json" : "f0a3d4dbe9ba79a4c87bd7ef968148515afdaa96d40b41bc5a590fb4af2770e8",
+    "analysis/policy.json" : "b7ed2b3ecbf85b06d7ef35e346627cc27202e6fce054d96644db0da72a462d82",
+    "analysis/merged.json" : "f45f619466a24a8dd910dbb47c2cc0052481aaf8b06abfc8c1b9c01facfdb9d6",
+    "design/architecture.json" : "2aa0c498ecc963022484848751d94d0c3525068248223a7abcd4e69daa7721c4",
+    "impl/api.json" : "f2b0e438c8c19de7350066dbd7834c5c28bbdf0b2a18af6e371686ad3464596a",
+    "impl/storage.json" : "48be9f90563839ea576c8fa84a5423f0794a09841207df41e298a5d567471cbb",
+    "impl/changes.json" : "c9713320e03b3476beb3a2114a3dd7843c86c80c908a08bb3dc31e78c6262171",
+    "impl/analytics.json" : "927d31016dfc76399632bc11130236cb7f0a898c509f3eab241133e91fd3dff7",
+    "impl/merged.json" : "513d383c923056dcb54eede116e5ac1a06707d40a3c7ce60b954ea043672df45",
+    "test/report.json" : "a239f17fcdeedfdbc012d6607bcc308e5568f01669418e50c28a0604822ce400",
+    "docs/sync.json" : "4786cdb5c8957691614c9a8ab78b520271a74f320c1b22d53077bbb8fc2878a4",
+    "release/gate.json" : "51eeb08265cde129cdecc5a99ec6186884fe07362fad60c5b926f55030f8ce74",
+    "final/summary.json" : "35c613950aae8dde538d1bc81ee618d2b298a9d4c81d0ffce3e00d5f3a81b3e2"
+  },
+  "pendingApproval" : null,
+  "status" : "COMPLETED"
+}

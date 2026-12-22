@@ -1,0 +1,3 @@
+{
+  "events" : [ "link_created", "link_redirected", "link_expired", "link_rejected_ssrf" ]
+}

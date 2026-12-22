@@ -1,0 +1,27 @@
+{
+  "runId" : "ambiguous-marketing-links",
+  "scenarioId" : "ambiguous",
+  "title" : "Ambiguous: make links safer and faster for marketing teams",
+  "mode" : "AMBIGUOUS",
+  "goal" : "Make links safer and faster for marketing teams",
+  "status" : "COMPLETED",
+  "currentStage" : "FINALIZE",
+  "planVersion" : 1,
+  "artifactCount" : 15,
+  "pendingApproval" : null,
+  "approvalDecisions" : [ {
+    "gateId" : "ambiguous-marketing-links-IMPL_BARRIER",
+    "stage" : "IMPL_BARRIER",
+    "ruleId" : "HITL-002-auth-security-change",
+    "action" : "approve",
+    "approver" : "security-owner",
+    "note" : "Consent guard and PII scrubbing change reviewed."
+  }, {
+    "gateId" : "ambiguous-marketing-links-HITL_RELEASE_GATE",
+    "stage" : "HITL_RELEASE_GATE",
+    "ruleId" : "HITL-003-release-gate",
+    "action" : "approve",
+    "approver" : "compliance-officer",
+    "note" : "HITL sign-off: ambiguity assumptions, 30-day retention and PII scrubbing approved."
+  } ]
+}

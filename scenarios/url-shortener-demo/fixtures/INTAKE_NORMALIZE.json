@@ -1,0 +1,10 @@
+{
+  "artifacts": {
+    "intake/normalized.json": {
+      "runId": "${runId}",
+      "scenarioId": "url-shortener-demo",
+      "mode": "GREENFIELD",
+      "goal": "URL shortener service with redirect, storage and analytics"
+    }
+  }
+}

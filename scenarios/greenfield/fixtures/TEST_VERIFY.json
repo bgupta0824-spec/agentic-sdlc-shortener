@@ -1,0 +1,18 @@
+{
+  "artifacts": {
+    "test/report.json": {
+      "passed": true,
+      "invalidatedContracts": [],
+      "testsRun": 53,
+      "suites": [
+        "LinkServiceTest (15)",
+        "UrlValidatorTest (24)",
+        "LinkControllerTest (7)",
+        "LinkApiIntegrationTest - H2 (7)"
+      ],
+      "skipped": [
+        "PostgresRedisIT (Testcontainers, needs Docker)"
+      ]
+    }
+  }
+}

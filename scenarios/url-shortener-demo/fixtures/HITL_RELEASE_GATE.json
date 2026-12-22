@@ -1,0 +1,9 @@
+{
+  "artifacts": {
+    "release/gate.json": {
+      "released": true,
+      "runId": "${runId}",
+      "planVersion": "${planVersion}"
+    }
+  }
+}

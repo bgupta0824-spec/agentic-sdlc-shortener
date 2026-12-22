@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    "plan/decomposition.json": {
+      "tasks": [
+        "resolve-ambiguities",
+        "compliance-review",
+        "design",
+        "api",
+        "storage",
+        "analytics",
+        "tests",
+        "docs"
+      ],
+      "contracts": {
+        "redirectValidation": true,
+        "dbIndexes": [
+          "short_code"
+        ],
+        "ttl": true,
+        "cursorPagination": true,
+        "compliance": {
+          "retentionDays": 30,
+          "scrubPii": true,
+          "consentLog": true
+        }
+      },
+      "assumptions": [
+        "Safer = public http/https targets only; private IPs, localhost and numeric IPs rejected.",
+        "Faster = redirect p95 < 100ms using Redis cache-aside with TTL cap.",
+        "Marketing needs campaign links with TTL, cursor-paginated listing and click analytics.",
+        "Click data is kept 30 days, PII is scrubbed and a consent log is written."
+      ],
+      "compliance": {
+        "retentionDays": 30,
+        "scrubPii": true,
+        "consentLog": true
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "failure": {
+    "kind": "CONTRACT_INVALIDATED",
+    "violations": [
+      "COMPLIANCE_RETENTION_CONTRACT_MISSING",
+      "CONFIRM_PII_SCRUBBING_ASSUMPTION"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "artifacts": {
+    "release/gate.json": {
+      "released": true,
+      "gate": "HITL-003-release-gate",
+      "approver": "compliance-officer",
+      "note": "HITL sign-off after compliance re-plan"
+    }
+  }
+}

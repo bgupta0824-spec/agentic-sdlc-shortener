@@ -1,0 +1,12 @@
+{
+  "artifacts": {
+    "impl/storage.json": {
+      "tables": [
+        "links"
+      ],
+      "indexes": [
+        "short_code"
+      ]
+    }
+  }
+}

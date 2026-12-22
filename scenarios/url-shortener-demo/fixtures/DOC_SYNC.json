@@ -1,0 +1,9 @@
+{
+  "artifacts": {
+    "docs/sync.json": {
+      "updated": [
+        "docs/README.md"
+      ]
+    }
+  }
+}

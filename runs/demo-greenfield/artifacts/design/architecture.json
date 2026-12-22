@@ -1,0 +1,10 @@
+{
+  "components" : [ "api", "storage", "analytics", "cache", "resilience" ],
+  "contracts" : {
+    "redirectValidation" : true,
+    "dbIndexes" : [ "short_code" ],
+    "rateLimit" : true,
+    "idempotencyKey" : true
+  },
+  "endpoints" : [ "POST /api/links", "GET /{code}", "GET /api/links/{code}/stats" ]
+}

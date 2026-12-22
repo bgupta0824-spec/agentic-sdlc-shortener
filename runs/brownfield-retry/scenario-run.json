@@ -1,0 +1,27 @@
+{
+  "runId" : "brownfield-retry",
+  "scenarioId" : "brownfield",
+  "title" : "Brownfield: TTL, cursor pagination and circuit breaker",
+  "mode" : "BROWNFIELD",
+  "goal" : "Re-run the brownfield change after rollback: TTL/expiration, cursor pagination and circuit breaker with re-approval.",
+  "status" : "COMPLETED",
+  "currentStage" : "FINALIZE",
+  "planVersion" : 1,
+  "artifactCount" : 15,
+  "pendingApproval" : null,
+  "approvalDecisions" : [ {
+    "gateId" : "brownfield-retry-IMPL_BARRIER",
+    "stage" : "IMPL_BARRIER",
+    "ruleId" : "HITL-001-db-schema-migration",
+    "action" : "approve",
+    "approver" : "db-owner",
+    "note" : "Re-approval: migration V2 after rollback."
+  }, {
+    "gateId" : "brownfield-retry-HITL_RELEASE_GATE",
+    "stage" : "HITL_RELEASE_GATE",
+    "ruleId" : "HITL-003-release-gate",
+    "action" : "approve",
+    "approver" : "release-manager",
+    "note" : "Re-approval: corrected patch after rollback and planVersion 1."
+  } ]
+}

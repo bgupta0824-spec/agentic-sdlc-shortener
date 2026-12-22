@@ -1,0 +1,25 @@
+{
+  "artifacts": {
+    "plan/decomposition.json": {
+      "tasks": [
+        "impact-analysis",
+        "design-changes",
+        "ttl-expiration",
+        "cursor-pagination",
+        "circuit-breaker",
+        "tests",
+        "docs"
+      ],
+      "contracts": {
+        "redirectValidation": true,
+        "dbIndexes": [
+          "short_code",
+          "idx_links_created_cursor"
+        ],
+        "ttl": true,
+        "circuitBreaker": true
+      },
+      "note": "cursorPagination contract intentionally missing in planVersion 0; TEST_VERIFY triggers a re-plan."
+    }
+  }
+}

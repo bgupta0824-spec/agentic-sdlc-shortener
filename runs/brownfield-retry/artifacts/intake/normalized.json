@@ -1,0 +1,10 @@
+{
+  "runId" : "brownfield",
+  "scenarioId" : "brownfield",
+  "mode" : "BROWNFIELD",
+  "goal" : "Add TTL/expiration, cursor pagination and a circuit breaker to the URL shortener",
+  "changeRequest" : {
+    "features" : [ "ttl-expiration", "cursor-pagination", "circuit-breaker" ],
+    "backwardCompatible" : true
+  }
+}

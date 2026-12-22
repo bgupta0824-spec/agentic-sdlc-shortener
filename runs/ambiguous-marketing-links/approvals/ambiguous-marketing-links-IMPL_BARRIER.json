@@ -1,0 +1,10 @@
+{
+  "gateId" : "ambiguous-marketing-links-IMPL_BARRIER",
+  "runId" : "ambiguous-marketing-links",
+  "ruleId" : "HITL-002-auth-security-change",
+  "stage" : "IMPL_BARRIER",
+  "decision" : "APPROVED",
+  "approver" : "security-owner",
+  "reason" : null,
+  "decidedAt" : "2026-12-21T22:18:51.616147300Z"
+}

@@ -1,0 +1,241 @@
+# Guardrails policy for the URL shortener SDLC pipeline.
+# Every rule is machine-checked. A failed "block" rule stops the pipeline.
+# A failed "require_approval" rule stops the pipeline until a human approves.
+# A failed "require" rule blocks patch application.
+
+version: 1
+name: url-shortener-guardrails
+enforce: strict # any failing rule stops the stage
+defaults:
+  maxRetries: 2 # hard cap for every retry loop (build, test, deploy, agent)
+  requireRollbackSnapshot: true # no patch is applied without a snapshot first
+  rollbackSnapshotPath: runs/{run_id}/snapshots/ # where snapshots are stored
+
+# ---------------------------------------------------------------------------
+# 1. SSRF / open redirect: redirect targets must be public http/https URLs
+# ---------------------------------------------------------------------------
+rules:
+  - id: SEC-001-no-ssrf-redirect
+    description: Reject redirect targets that are not http/https or that point to private IP space.
+    action: block
+    appliesTo: [redirect-target, generated-diff, code-scan]
+    check:
+      type: url-allowlist
+      allowedSchemes: [http, https]
+      rejectUserInfo: true # no user:pass@host in target URL
+      rejectSchemes: [file, ftp, gopher, data, javascript, dict, ldap]
+      blockedHostnames: [localhost, localhost.localdomain, metadata.google.internal]
+      blockedHostSuffixes: [.local, .internal, .localhost, .home.arpa]
+      blockedIpRanges: # CIDR blocks that are never valid redirect targets
+        - 0.0.0.0/8
+        - 10.0.0.0/8
+        - 100.64.0.0/10 # carrier-grade NAT
+        - 127.0.0.0/8 # loopback
+        - 169.254.0.0/16 # link-local and cloud metadata endpoint
+        - 172.16.0.0/12
+        - 192.0.0.0/24
+        - 192.168.0.0/16
+        - 198.18.0.0/15
+        - ::1/128
+        - fc00::/7
+        - fe80::/10
+      resolveDnsBeforeCheck: true # resolve hostname, then check every returned IP
+      rejectDecimalOrHexIp: true # block 2130706433, 0x7f000001 and similar forms
+      rejectRedirectToSelf: true # target must not point to the shortener's own host
+    message: Redirect target must be a public http/https URL. Private IPs and local hosts are rejected.
+    evidence: [target_url, resolved_ips, matched_rule]
+
+  - id: SEC-002-no-open-redirect
+    description: Redirect handler must not take the target from an unchecked request parameter.
+    action: block
+    appliesTo: [generated-diff, code-scan]
+    check:
+      type: pattern-forbid
+      paths: ["services/url-shortener/**"]
+      forbidPatterns:
+        - 'res\.redirect\(\s*(req\.(query|params|body)|request\.args)' # direct redirect of user input
+        - 'Location\s*:\s*\{?\s*(req\.(query|body)|request\.(args|form))' # same, via header
+        - 'allow_redirects\s*=\s*True' # server-side fetch that follows redirects to private hosts
+    message: Redirect target must come from validated storage or pass the SEC-001 URL check first.
+
+# ---------------------------------------------------------------------------
+# 2. Write endpoints: rate limiting and idempotency key are mandatory
+# ---------------------------------------------------------------------------
+  - id: API-001-write-endpoint-rate-limit
+    description: Every write endpoint (POST/PUT/PATCH/DELETE) must declare a rate limit.
+    action: block
+    appliesTo: [generated-diff, api-spec]
+    check:
+      type: endpoint-requirement
+      methods: [POST, PUT, PATCH, DELETE]
+      require:
+        rateLimit:
+          mustExist: true
+          requiredFields: [limit, windowSeconds, keyBy]
+          keyByAllowed: [apiKey, clientIp, userId, endpoint]
+          minLimit: 1
+          maxWindowSeconds: 3600
+    message: Write endpoint is missing a rate-limiting spec.
+    evidence: [route, method, rateLimit]
+
+  - id: API-002-write-endpoint-idempotency
+    description: Every write endpoint must require an idempotency key header.
+    action: block
+    appliesTo: [generated-diff, api-spec]
+    check:
+      type: endpoint-requirement
+      methods: [POST, PUT, PATCH, DELETE]
+      require:
+        idempotencyKey:
+          mustExist: true
+          header: Idempotency-Key
+          required: true
+          format: '^[A-Za-z0-9_-]{16,128}$'
+          ttlSeconds: 86400
+          storeScope: [method, route, key]
+    message: Write endpoint must require an Idempotency-Key header.
+    evidence: [route, method, idempotencyKey]
+
+# ---------------------------------------------------------------------------
+# 3. No hardcoded secrets or API keys in diffs
+# ---------------------------------------------------------------------------
+  - id: SEC-003-no-hardcoded-secrets
+    description: Block hardcoded secrets, API keys and tokens in generated diffs.
+    action: block
+    appliesTo: [generated-diff]
+    check:
+      type: secret-scan
+      scanAddedLinesOnly: true
+      entropyThreshold: 4.5 # Shannon entropy for quoted strings 20+ chars
+      minEntropyStringLength: 20
+      allowPaths: ["**/*.example", "**/*.sample", "**/*.md"] # docs and samples are not shipped
+      denyPatterns:
+        - name: private-key-block
+          regex: '-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----'
+        - name: aws-access-key
+          regex: '\b(AKIA|ASIA)[0-9A-Z]{16}\b'
+        - name: github-token
+          regex: '\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}\b'
+        - name: slack-token
+          regex: '\bxox[baprs]-[A-Za-z0-9-]{10,}\b'
+        - name: openai-or-stripe-key
+          regex: '\b(sk-(live|test|proj)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{20,})\b'
+        - name: google-api-key
+          regex: '\bAIza[0-9A-Za-z_-]{35}\b'
+        - name: generic-secret-assignment
+          regex: '(?i)\b(api[_-]?key|secret|password|passwd|token|client[_-]?secret)\s*[:=]\s*["''][^"''\s]{8,}["'']'
+        - name: bearer-token-literal
+          regex: '(?i)Authorization\s*[:=]\s*["'']Bearer\s+[A-Za-z0-9._-]{20,}["'']'
+      allowedSecretReferences: # these forms are fine and are the required fix
+        - '^\$\{[A-Z][A-Z0-9_]+\}$'
+        - '^env\.[A-Z][A-Z0-9_]+$'
+        - '^os\.environ\[["''][A-Z][A-Z0-9_]+["'']\]$'
+      remediation: Move the value to an environment variable and reference it by name.
+    message: Hardcoded secret or API key found in the diff. Use an environment variable instead.
+    evidence: [file, line, patternName]
+
+# ---------------------------------------------------------------------------
+# 4. Human-in-the-loop approval triggers
+# ---------------------------------------------------------------------------
+  - id: HITL-001-db-schema-migration
+    description: DB schema migrations need human approval before apply.
+    action: require_approval
+    appliesTo: [generated-diff]
+    approvers: [db-owner, tech-lead]
+    minApprovals: 1
+    timeoutSeconds: 1800
+    onTimeout: block
+    check:
+      type: change-match
+      any:
+        pathGlobs:
+          - "**/migrations/**"
+          - "**/migration/**"
+          - "**/db/migrate/**"
+          - "**/*.sql"
+          - "schema.prisma"
+        contentPatterns:
+          - '(?i)\b(CREATE|ALTER|DROP|TRUNCATE|RENAME)\s+(TABLE|COLUMN|INDEX|SCHEMA|DATABASE)\b'
+          - '(?i)\b(CREATE|DROP)\s+INDEX\b'
+    message: Database schema change requires human approval.
+    evidence: [file, matchedPathGlob, matchedPattern]
+
+  - id: HITL-002-auth-security-change
+    description: Auth and security code changes need human approval before apply.
+    action: require_approval
+    appliesTo: [generated-diff]
+    approvers: [security-owner, tech-lead]
+    minApprovals: 1
+    timeoutSeconds: 1800
+    onTimeout: block
+    check:
+      type: change-match
+      any:
+        pathGlobs:
+          - "**/auth/**"
+          - "**/security/**"
+          - "**/middleware/auth*"
+          - "**/*auth*.{ts,js,py,java,go}"
+          - "**/*security*.{ts,js,py,java,go}"
+          - "**/.github/workflows/**"
+          - "**/Dockerfile"
+        contentPatterns:
+          - '(?i)\b(jsonwebtoken|passport|bcrypt|argon2|oauth|oidc|saml|csrf|cors)\b'
+          - '(?i)\b(verifySignature|issueToken|setPassword|hashPassword|checkPermission|isAdmin)\b'
+    message: Authentication or security change requires human approval.
+    evidence: [file, matchedPathGlob, matchedPattern]
+
+  - id: HITL-003-release-gate
+    description: Release and deploy actions need human approval.
+    action: require_approval
+    appliesTo: [release, deploy]
+    approvers: [release-manager, tech-lead]
+    minApprovals: 1 # a release needs one human sign-off
+    timeoutSeconds: 900
+    onTimeout: block
+    check:
+      type: gate
+      triggers:
+        - event: release.create
+        - event: deploy.production
+        - event: tag.push
+          tagPattern: '^v[0-9]+\.[0-9]+\.[0-9]+.*$'
+        - pathGlobs: ["**/release/**", "**/deploy/**", "charts/**"]
+    message: Release gate requires human approval.
+    evidence: [event, tag, run_id]
+
+# ---------------------------------------------------------------------------
+# 5. Retry cap and rollback snapshot before any patch
+# ---------------------------------------------------------------------------
+  - id: OPS-001-retry-cap
+    description: No retry loop may exceed maxRetries 2.
+    action: block
+    appliesTo: [pipeline-config, generated-diff, code-scan]
+    check:
+      type: numeric-limit
+      maxRetries: 2
+      scanConfigKeys: [maxRetries, retries, max_retries, maxAttempts, retryCount]
+      scanCodePatterns:
+        - 'maxRetries\s*[:=]\s*(\d+)'
+        - 'max_retries\s*=\s*(\d+)'
+        - 'maxAttempts\s*[:=]\s*(\d+)'
+      compare: value <= maxRetries
+    message: Retry count is above the allowed maximum of 2.
+    evidence: [file, matchedKey, value, maxRetries]
+
+  - id: OPS-002-rollback-snapshot-required
+    description: A rollback snapshot is mandatory before any patch is applied.
+    action: block
+    appliesTo: [patch-apply]
+    check:
+      type: precondition
+      requireRollbackSnapshot: true
+      snapshotDir: runs/{run_id}/snapshots/
+      snapshotManifest: runs/{run_id}/snapshots/manifest.json
+      manifestRequiredFields: [run_id, created_at, base_commit, files, checksum]
+      checksumAlgorithm: sha256
+      verifyChecksumBeforeApply: true
+      failIfMissing: true
+      failIfChecksumMismatch: true
+    message: Patch blocked. Create and verify a rollback snapshot first.
+    evidence: [run_id, snapshotManifest, checksum]

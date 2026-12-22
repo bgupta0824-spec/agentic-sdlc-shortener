@@ -1,0 +1,10 @@
+{
+  "gateId" : "brownfield-bad-patch-IMPL_BARRIER",
+  "runId" : "brownfield-bad-patch",
+  "ruleId" : "HITL-001-db-schema-migration",
+  "stage" : "IMPL_BARRIER",
+  "decision" : "APPROVED",
+  "approver" : "db-owner",
+  "reason" : null,
+  "decidedAt" : "2026-12-21T22:18:46.458462800Z"
+}

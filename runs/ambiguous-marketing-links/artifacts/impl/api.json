@@ -1,0 +1,33 @@
+{
+  "endpoints" : [ {
+    "method" : "POST",
+    "path" : "/api/links",
+    "rateLimit" : {
+      "limit" : 100,
+      "windowSeconds" : 60,
+      "keyBy" : "apiKey"
+    },
+    "idempotencyKey" : {
+      "header" : "Idempotency-Key",
+      "required" : true,
+      "format" : "^[A-Za-z0-9_-]{16,128}$",
+      "ttlSeconds" : 86400
+    }
+  }, {
+    "method" : "GET",
+    "path" : "/{code}"
+  }, {
+    "method" : "GET",
+    "path" : "/api/links/{code}/stats"
+  }, {
+    "method" : "GET",
+    "path" : "/api/links?cursor=<opaque>&limit=50",
+    "pagination" : {
+      "type" : "cursor",
+      "cursorField" : "nextCursor"
+    }
+  }, {
+    "method" : "GET",
+    "path" : "/api/campaigns?cursor=<opaque>"
+  } ]
+}

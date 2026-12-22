@@ -1,0 +1,27 @@
+{
+  "runId" : "brownfield-bad-patch",
+  "scenarioId" : "brownfield",
+  "title" : "Brownfield: TTL, cursor pagination and circuit breaker",
+  "mode" : "BROWNFIELD",
+  "goal" : "Add TTL/expiration, cursor pagination and a circuit breaker. Simulate a bad patch that a reviewer rejects at the release gate.",
+  "status" : "ROLLED_BACK",
+  "currentStage" : "HITL_RELEASE_GATE",
+  "planVersion" : 1,
+  "artifactCount" : 13,
+  "pendingApproval" : null,
+  "approvalDecisions" : [ {
+    "gateId" : "brownfield-bad-patch-IMPL_BARRIER",
+    "stage" : "IMPL_BARRIER",
+    "ruleId" : "HITL-001-db-schema-migration",
+    "action" : "approve",
+    "approver" : "db-owner",
+    "note" : "Migration V2 (expires_at column, cursor index) reviewed and approved."
+  }, {
+    "gateId" : "brownfield-bad-patch-HITL_RELEASE_GATE",
+    "stage" : "HITL_RELEASE_GATE",
+    "ruleId" : "HITL-003-release-gate",
+    "action" : "reject",
+    "approver" : "release-manager",
+    "reason" : "Simulated bad patch found in diff. Roll back to the snapshot."
+  } ]
+}

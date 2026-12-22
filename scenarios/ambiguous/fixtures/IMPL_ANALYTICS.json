@@ -1,0 +1,13 @@
+{
+  "artifacts": {
+    "impl/analytics.json": {
+      "events": [
+        "campaign_created",
+        "link_redirected",
+        "click_recorded_pii_scrubbed"
+      ],
+      "pii": "scrubbed before storage",
+      "retentionDays": 30
+    }
+  }
+}

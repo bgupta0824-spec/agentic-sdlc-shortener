@@ -1,0 +1,9 @@
+# Build output
+**/target/
+operator-ui/dist/
+operator-ui/node_modules/
+
+# Local tools and OS files
+.DS_Store
+Thumbs.db
+*.log

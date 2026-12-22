@@ -1,0 +1,47 @@
+{
+  "scenarioId": "edge-cases",
+  "title": "Edge cases: fault injection proofs",
+  "description": "Fault injections layered on recorded fixtures: bounded retry on malformed output, SSRF policy block, and stale HITL checkpoint invalidation. CACHE_DOWN is covered by the shortener service tests.",
+  "faultInjection": [
+    "CACHE_DOWN",
+    "STALE_HITL_APPROVAL",
+    "SCHEMA_FAIL_ONCE",
+    "SSRF_URL_IN_SPEC"
+  ],
+  "runs": [
+    {
+      "runId": "edge-schema-fail-once",
+      "scenarioId": "greenfield",
+      "mode": "GREENFIELD",
+      "goal": "Prove bounded schema retry with strict template, then normal completion.",
+      "faultInjection": [
+        {"type": "SCHEMA_FAIL_ONCE", "stage": "CODEBASE_REASON"}
+      ],
+      "approvalPlan": [
+        {"stage": "HITL_RELEASE_GATE", "action": "approve", "approver": "release-manager"}
+      ]
+    },
+    {
+      "runId": "edge-ssrf-spec",
+      "scenarioId": "greenfield",
+      "mode": "GREENFIELD",
+      "goal": "Prove SEC-001 blocks a private redirect target injected into the design artifact.",
+      "faultInjection": [
+        {"type": "SSRF_URL_IN_SPEC", "stage": "ARCHITECT"}
+      ],
+      "approvalPlan": []
+    },
+    {
+      "runId": "edge-stale-hitl",
+      "scenarioId": "greenfield",
+      "mode": "GREENFIELD",
+      "goal": "Prove an approval for a stale planVersion checkpoint is rejected and the gate is invalidated.",
+      "faultInjection": [
+        {"type": "STALE_HITL_APPROVAL", "stage": "HITL_RELEASE_GATE"}
+      ],
+      "approvalPlan": [
+        {"stage": "HITL_RELEASE_GATE", "action": "approve", "approver": "release-manager"}
+      ]
+    }
+  ]
+}

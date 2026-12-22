@@ -1,0 +1,11 @@
+{
+  "components" : [ "api", "storage", "analytics", "cache", "resilience", "cursor-pagination" ],
+  "contracts" : {
+    "redirectValidation" : true,
+    "dbIndexes" : [ "short_code", "idx_links_created_cursor" ],
+    "ttl" : true,
+    "cursorPagination" : true,
+    "circuitBreaker" : true
+  },
+  "changes" : [ "LinkService: TTL expiry + cache TTL cap", "LinkRepository: keyset(cursor) query", "Resilience4j: storage/cache circuit breaker + retry" ]
+}

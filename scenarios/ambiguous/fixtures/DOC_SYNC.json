@@ -1,0 +1,11 @@
+{
+  "artifacts": {
+    "docs/sync.json": {
+      "updated": [
+        "docs/assumptions.md",
+        "docs/api.md",
+        "docs/compliance.md"
+      ]
+    }
+  }
+}

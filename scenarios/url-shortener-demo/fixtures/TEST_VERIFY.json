@@ -1,0 +1,8 @@
+{
+  "artifacts": {
+    "test/report.json": {
+      "passed": true,
+      "invalidatedContracts": []
+    }
+  }
+}

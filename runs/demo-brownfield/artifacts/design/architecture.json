@@ -1,0 +1,9 @@
+{
+  "components" : [ "api", "storage", "analytics", "cache", "resilience" ],
+  "contracts" : {
+    "redirectValidation" : true,
+    "dbIndexes" : [ "short_code", "idx_links_created_cursor" ],
+    "ttl" : true,
+    "circuitBreaker" : true
+  }
+}

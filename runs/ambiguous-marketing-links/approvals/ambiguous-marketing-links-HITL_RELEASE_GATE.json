@@ -1,0 +1,10 @@
+{
+  "gateId" : "ambiguous-marketing-links-HITL_RELEASE_GATE",
+  "runId" : "ambiguous-marketing-links",
+  "ruleId" : "HITL-003-release-gate",
+  "stage" : "HITL_RELEASE_GATE",
+  "decision" : "APPROVED",
+  "approver" : "compliance-officer",
+  "reason" : null,
+  "decidedAt" : "2026-12-21T22:18:51.699988900Z"
+}

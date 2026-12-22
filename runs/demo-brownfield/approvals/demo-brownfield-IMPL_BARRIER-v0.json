@@ -1,0 +1,10 @@
+{
+  "gateId" : "demo-brownfield-IMPL_BARRIER-v0",
+  "runId" : "demo-brownfield",
+  "ruleId" : "HITL-001-db-schema-migration",
+  "stage" : "IMPL_BARRIER",
+  "decision" : "REJECTED",
+  "approver" : "reviewer",
+  "reason" : "demo reject",
+  "decidedAt" : "2026-12-22T12:45:59.822812500Z"
+}

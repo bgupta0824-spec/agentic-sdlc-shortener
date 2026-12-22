@@ -1,0 +1,16 @@
+{
+  "runId" : "edge-ssrf-spec",
+  "scenarioId" : "greenfield",
+  "mode" : "GREENFIELD",
+  "currentStage" : "ARCHITECT",
+  "planVersion" : 0,
+  "artifacts" : {
+    "intake/normalized.json" : "22def1054410c21fa57ccda89b9ea7f0bf309c198a0327223fffc4fdc4557ed1",
+    "plan/decomposition.json" : "2e75201429fc5f00e5be854d2b0ad15882e303c8032f82a81b0680878211c4f3",
+    "analysis/codebase.json" : "9df973cc8ad1f2da270ae67e1d20e43a34a6f447d7a6c7b001f44f3e7a19d89b",
+    "analysis/policy.json" : "55f6ee072de10ba100887ec88fdc5fdf0117b91be78bf26fd5b094e005f31d03",
+    "analysis/merged.json" : "f45f619466a24a8dd910dbb47c2cc0052481aaf8b06abfc8c1b9c01facfdb9d6"
+  },
+  "pendingApproval" : null,
+  "status" : "FAILED"
+}

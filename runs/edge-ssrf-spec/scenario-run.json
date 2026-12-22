@@ -1,0 +1,14 @@
+{
+  "runId" : "edge-ssrf-spec",
+  "scenarioId" : "greenfield",
+  "title" : "Edge cases: fault injection proofs",
+  "mode" : "GREENFIELD",
+  "goal" : "Prove SEC-001 blocks a private redirect target injected into the design artifact.",
+  "faults" : [ "SSRF_URL_IN_SPEC@ARCHITECT" ],
+  "status" : "FAILED",
+  "currentStage" : "ARCHITECT",
+  "planVersion" : 0,
+  "artifactCount" : 5,
+  "pendingApproval" : null,
+  "approvalDecisions" : [ ]
+}
